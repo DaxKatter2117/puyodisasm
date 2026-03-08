@@ -256,7 +256,9 @@ BGM02_PLR02:
 	dc.b	$00
 	dc.b	$00
 	dc.b	$00
+
 	dc.b	$84, $19
+
 	dc.b	$00, $E3
 	dc.b	$32, $E5
 	dc.b	$2E, $E3
@@ -269,364 +271,229 @@ BGM02_PLR02:
 	dc.b	$30
 	dc.b	$2E
 	dc.b	$30, $EB
+
 	dc.b	$00, $E3
-	dc.b	$32
-	dc.b	$E5
-	dc.b	$2E
-	dc.b	$E3
-	dc.b	$30
-	dc.b	$E5
-	dc.b	$2E
-	dc.b	$E3
+	dc.b	$32, $E5
+	dc.b	$2E, $E3
+	dc.b	$30, $E5
+	dc.b	$2E, $E3
 	dc.b	$30
 	dc.b	$2B
 	dc.b	$2B
 	dc.b	$29
-	dc.b	$27
-	dc.b	$DE
-	dc.b	$1E
-	dc.b	$00
-	dc.b	$E3
-	dc.b	$32
-	dc.b	$E5
-	dc.b	$2E
-	dc.b	$E3
-	dc.b	$30
-	dc.b	$E5
-	dc.b	$2E
-	dc.b	$E3
+	dc.b	$27, $DE, $1E
+
+	dc.b	$00, $E3
+	dc.b	$32, $E5
+	dc.b	$2E, $E3
+	dc.b	$30, $E5
+	dc.b	$2E, $E3
 	dc.b	$30
 	dc.b	$33
 	dc.b	$33
 	dc.b	$32
 	dc.b	$30
 	dc.b	$2E
-	dc.b	$30
-	dc.b	$EB
-	dc.b	$00
-	dc.b	$E3
-	dc.b	$32
-	dc.b	$E5
-	dc.b	$2E
-	dc.b	$E3
-	dc.b	$30
-	dc.b	$E5
-	dc.b	$2E
-	dc.b	$E3
+	dc.b	$30, $EB
+
+	dc.b	$00, $E3
+	dc.b	$32, $E5
+	dc.b	$2E, $E3
+	dc.b	$30, $E5
+	dc.b	$2E, $E3
 	dc.b	$30
 	dc.b	$2B
 	dc.b	$2B
 	dc.b	$29
-	dc.b	$27
-	dc.b	$DE
-	dc.b	$1E
-	dc.b	$8B
-	dc.b	$22
-	dc.b	$8A
-	dc.b	$FB
-	dc.b	$84
-	dc.b	$64
-	dc.b	$83
-	dc.b	$07
-	dc.b	$89
-	dc.b	$F4
-	dc.b	$29
-	dc.b	$E3
+	dc.b	$27, $DE, $1E
+
+	dc.b	$8B, $22
+	dc.b	$8A, $FB
+	dc.b	$84, $64
+	dc.b	$83, $07
+	dc.b	$89, $F4
+
+	dc.b	$29, $E3
 	dc.b	$35
 	dc.b	$00
-	dc.b	$29
-	dc.b	$E1
+	dc.b	$29, $E1
 	dc.b	$00
-	dc.b	$29
-	dc.b	$E3
-	dc.b	$35
-	dc.b	$DE
-	dc.b	$05
-	dc.b	$00
-	dc.b	$DF
-	dc.b	$29
-	dc.b	$E3
-	dc.b	$35
-	dc.b	$DE
-	dc.b	$05
-	dc.b	$00
-	dc.b	$DF
-	dc.b	$29
-	dc.b	$E3
+	dc.b	$29, $E3
+	dc.b	$35, $DE, $05
+	dc.b	$00, $DF
+	dc.b	$29, $E3
+	dc.b	$35, $DE, $05
+	dc.b	$00, $DF
+	dc.b	$29, $E3
 	dc.b	$35
 	dc.b	$29
 	dc.b	$35
 	dc.b	$00
-	dc.b	$35
-	dc.b	$E3
-	dc.b	$29
-	dc.b	$E5
-	dc.b	$29
-	dc.b	$E3
+	dc.b	$35, $E3
+	dc.b	$29, $E5
+
+	dc.b	$29, $E3
 	dc.b	$35
 	dc.b	$00
-	dc.b	$29
-	dc.b	$E1
+	dc.b	$29, $E1
 	dc.b	$00
-	dc.b	$29
-	dc.b	$E3
+	dc.b	$29, $E3
+	dc.b	$35, $DE, $05
+	dc.b	$00, $DF
+	dc.b	$29, $E3
+	dc.b	$35, $DE, $05
+	dc.b	$00, $DF
+	dc.b	$29, $E3
+	dc.b	$89, $0C
 	dc.b	$35
-	dc.b	$DE
-	dc.b	$05
-	dc.b	$00
-	dc.b	$DF
-	dc.b	$29
-	dc.b	$E3
+	dc.b	$97, $FB
 	dc.b	$35
-	dc.b	$DE
-	dc.b	$05
-	dc.b	$00
-	dc.b	$DF
-	dc.b	$29
-	dc.b	$E3
-	dc.b	$89
-	dc.b	$0C
+	dc.b	$97, $F6
 	dc.b	$35
-	dc.b	$97
-	dc.b	$FB
+	dc.b	$97, $F1
 	dc.b	$35
-	dc.b	$97
-	dc.b	$F6
+	dc.b	$97, $EC
 	dc.b	$35
-	dc.b	$97
-	dc.b	$F1
+	dc.b	$97, $E9
 	dc.b	$35
-	dc.b	$97
-	dc.b	$EC
+	dc.b	$97, $E6
 	dc.b	$35
-	dc.b	$97
-	dc.b	$E9
-	dc.b	$35
-	dc.b	$97
-	dc.b	$E6
-	dc.b	$35
-	dc.b	$89
-	dc.b	$F4
-	dc.b	$97
-	dc.b	$00
-	dc.b	$89
-	dc.b	$0C
-	dc.b	$83
-	dc.b	$00
-	dc.b	$8A
-	dc.b	$05
-	dc.b	$8B
-	dc.b	$07
-	dc.b	$84
-	dc.b	$19
-	dc.b	$00
-	dc.b	$E3
-	dc.b	$32
-	dc.b	$E5
-	dc.b	$2E
-	dc.b	$E3
-	dc.b	$30
-	dc.b	$E5
-	dc.b	$2E
-	dc.b	$E3
+	dc.b	$89, $F4
+
+	dc.b	$97, $00
+	dc.b	$89, $0C
+	dc.b	$83, $00
+	dc.b	$8A, $05
+	dc.b	$8B, $07
+	dc.b	$84, $19
+
+	dc.b	$00, $E3
+	dc.b	$32, $E5
+	dc.b	$2E, $E3
+	dc.b	$30, $E5
+	dc.b	$2E, $E3
 	dc.b	$30
 	dc.b	$33
 	dc.b	$33
 	dc.b	$32
 	dc.b	$30
 	dc.b	$2E
-	dc.b	$30
-	dc.b	$EB
-	dc.b	$00
-	dc.b	$E3
-	dc.b	$32
-	dc.b	$E5
-	dc.b	$2E
-	dc.b	$E3
-	dc.b	$30
-	dc.b	$E5
-	dc.b	$2E
-	dc.b	$E3
+	dc.b	$30, $EB
+
+	dc.b	$00, $E3
+	dc.b	$32, $E5
+	dc.b	$2E, $E3
+	dc.b	$30, $E5
+	dc.b	$2E, $E3
 	dc.b	$30
 	dc.b	$2B
 	dc.b	$2B
 	dc.b	$29
-	dc.b	$27
-	dc.b	$DE
-	dc.b	$1E
-	dc.b	$00
-	dc.b	$E3
-	dc.b	$32
-	dc.b	$E5
-	dc.b	$2E
-	dc.b	$E3
-	dc.b	$30
-	dc.b	$E5
-	dc.b	$2E
-	dc.b	$E3
+	dc.b	$27, $DE, $1E
+
+	dc.b	$00, $E3
+	dc.b	$32, $E5
+	dc.b	$2E, $E3
+	dc.b	$30, $E5
+	dc.b	$2E, $E3
 	dc.b	$30
 	dc.b	$33
 	dc.b	$33
 	dc.b	$32
 	dc.b	$30
 	dc.b	$2E
-	dc.b	$30
-	dc.b	$EB
-	dc.b	$00
-	dc.b	$E3
-	dc.b	$32
-	dc.b	$E5
-	dc.b	$2E
-	dc.b	$E3
-	dc.b	$30
-	dc.b	$E5
-	dc.b	$2E
-	dc.b	$E3
+	dc.b	$30, $EB
+
+	dc.b	$00, $E3
+	dc.b	$32, $E5
+	dc.b	$2E, $E3
+	dc.b	$30, $E5
+	dc.b	$2E, $E3
 	dc.b	$30
 	dc.b	$2B
 	dc.b	$2B
 	dc.b	$29
-	dc.b	$27
-	dc.b	$DE
-	dc.b	$1E
-	dc.b	$8B
-	dc.b	$22
-	dc.b	$8A
-	dc.b	$FB
-	dc.b	$84
-	dc.b	$64
-	dc.b	$83
-	dc.b	$07
-	dc.b	$89
-	dc.b	$F4
-	dc.b	$29
-	dc.b	$E3
+	dc.b	$27, $DE, $1E
+
+	dc.b	$8B, $22
+	dc.b	$8A, $FB
+	dc.b	$84, $64
+	dc.b	$83, $07
+	dc.b	$89, $F4
+
+	dc.b	$29, $E3
 	dc.b	$35
 	dc.b	$00
-	dc.b	$29
-	dc.b	$E1
+	dc.b	$29, $E1
 	dc.b	$00
-	dc.b	$29
-	dc.b	$E3
-	dc.b	$35
-	dc.b	$DE
-	dc.b	$05
-	dc.b	$00
-	dc.b	$DF
-	dc.b	$29
-	dc.b	$E3
-	dc.b	$35
-	dc.b	$DE
-	dc.b	$05
-	dc.b	$00
-	dc.b	$DF
-	dc.b	$29
-	dc.b	$E3
+	dc.b	$29, $E3
+	dc.b	$35, $DE, $05
+	dc.b	$00, $DF
+	dc.b	$29, $E3
+	dc.b	$35, $DE, $05
+	dc.b	$00, $DF
+	dc.b	$29, $E3
 	dc.b	$35
 	dc.b	$29
 	dc.b	$35
 	dc.b	$00
-	dc.b	$35
-	dc.b	$E3
-	dc.b	$29
-	dc.b	$E5
-	dc.b	$29
-	dc.b	$E3
+	dc.b	$35, $E3
+	dc.b	$29, $E5
+	dc.b	$29, $E3
 	dc.b	$35
 	dc.b	$00
-	dc.b	$29
-	dc.b	$E1
+	dc.b	$29, $E1
 	dc.b	$00
-	dc.b	$29
-	dc.b	$E3
-	dc.b	$35
-	dc.b	$DE
-	dc.b	$05
-	dc.b	$00
-	dc.b	$DF
-	dc.b	$29
-	dc.b	$E3
-	dc.b	$35
-	dc.b	$DE
-	dc.b	$05
-	dc.b	$00
-	dc.b	$DF
-	dc.b	$29
-	dc.b	$E3
-	dc.b	$89
-	dc.b	$0C
-	dc.b	$8B
-	dc.b	$06
+	dc.b	$29, $E3
+	dc.b	$35, $DE, $05
+	dc.b	$00, $DF
+	dc.b	$29, $E3
+	dc.b	$35, $DE, $05
+	dc.b	$00, $DF
+	dc.b	$29, $E3
+
+	dc.b	$89, $0C
+	dc.b	$8B, $06
 	dc.b	$99
-	dc.b	$84
-	dc.b	$1E
-	dc.b	$31
-	dc.b	$DF
-	dc.b	$35
-	dc.b	$DE
-	dc.b	$05
-	dc.b	$00
-	dc.b	$E3
-	dc.b	$84
-	dc.b	$00
+	dc.b	$84, $1E
+	dc.b	$31, $DF
+	dc.b	$35, $DE, $05
+	dc.b	$00, $E3
+	dc.b	$84, $00
 	dc.b	$99
 	dc.b	$99
-	dc.b	$84
-	dc.b	$1E
-	dc.b	$31
-	dc.b	$DF
-	dc.b	$35
-	dc.b	$DE
-	dc.b	$05
-	dc.b	$00
-	dc.b	$E3
-	dc.b	$84
-	dc.b	$00
+	dc.b	$84, $1E
+	dc.b	$31, $DF
+	dc.b	$35, $DE, $05
+	dc.b	$00, $E3
+	dc.b	$84, $00
 	dc.b	$99
 	dc.b	$99
-	dc.b	$84
-	dc.b	$1E
-	dc.b	$31
-	dc.b	$DF
-	dc.b	$35
-	dc.b	$DE
-	dc.b	$05
-	dc.b	$00
-	dc.b	$E3
-	dc.b	$84
-	dc.b	$00
+	dc.b	$84, $1E
+	dc.b	$31, $DF
+	dc.b	$35, $DE, $05
+	dc.b	$00, $E3
+	dc.b	$84, $00
 	dc.b	$99
 	dc.b	$99
-	dc.b	$84
-	dc.b	$1E
-	dc.b	$31
-	dc.b	$DF
-	dc.b	$35
-	dc.b	$DE
-	dc.b	$05
-	dc.b	$84
-	dc.b	$00
+	dc.b	$84, $1E
+	dc.b	$31, $DF
+	dc.b	$35, $DE, $05
+	dc.b	$84, $00
 	dc.b	$99
-	dc.b	$83
-	dc.b	$00
-	dc.b	$84
-	dc.b	$00
-	dc.b	$8A
-	dc.b	$05
-	dc.b	$8B
-	dc.b	$07
-	dc.b	$84
-	dc.b	$00
-	dc.b	$88
-	dc.b	$00
-	dc.b	$8A
-	dc.b	$FE
-	dc.b	$83
-	dc.b	$03
-	dc.b	$8B
-	dc.b	$1F
-	dc.b	$00
-	dc.b	$E3
+
+	dc.b	$83, $00
+	dc.b	$84, $00
+	dc.b	$8A, $05
+	dc.b	$8B, $07
+
+	dc.b	$84, $00
+	dc.b	$88, $00
+	dc.b	$8A, $FE
+	dc.b	$83, $03
+	dc.b	$8B, $1F
+
+	dc.b	$00, $E3
 	dc.b	$33
 	dc.b	$33
 	dc.b	$33
@@ -634,33 +501,22 @@ BGM02_PLR02:
 	dc.b	$33
 	dc.b	$33
 	dc.b	$33
-	dc.b	$35
-	dc.b	$E5
-	dc.b	$33
-	dc.b	$E3
-	dc.b	$32
-	dc.b	$E5
-	dc.b	$30
-	dc.b	$DE
-	dc.b	$12
-	dc.b	$00
-	dc.b	$E3
+	dc.b	$35, $E5
+	dc.b	$33, $E3
+	dc.b	$32, $E5
+	dc.b	$30, $DE, $12
+	dc.b	$00, $E3
 	dc.b	$33
 	dc.b	$33
 	dc.b	$33
 	dc.b	$33
 	dc.b	$33
-	dc.b	$33
-	dc.b	$E5
+	dc.b	$33, $E5
 	dc.b	$2D
-	dc.b	$30
-	dc.b	$E3
-	dc.b	$35
-	dc.b	$E5
-	dc.b	$33
-	dc.b	$EB
-	dc.b	$00
-	dc.b	$E3
+	dc.b	$30, $E3
+	dc.b	$35, $E5
+	dc.b	$33, $EB
+	dc.b	$00, $E3
 	dc.b	$33
 	dc.b	$33
 	dc.b	$33
@@ -668,38 +524,25 @@ BGM02_PLR02:
 	dc.b	$33
 	dc.b	$33
 	dc.b	$33
-	dc.b	$35
-	dc.b	$E5
-	dc.b	$33
-	dc.b	$E3
-	dc.b	$32
-	dc.b	$E5
-	dc.b	$30
-	dc.b	$E3
+	dc.b	$35, $E5
+	dc.b	$33, $E3
+	dc.b	$32, $E5
+	dc.b	$30, $E3
 	dc.b	$2E
 	dc.b	$30
+	dc.b	$32, $E9
+	dc.b	$30, $EB
 	dc.b	$32
-	dc.b	$E9
-	dc.b	$30
-	dc.b	$EB
+	dc.b	$2E, $E5
+	dc.b	$32, $E9
+	dc.b	$30, $EB
 	dc.b	$32
-	dc.b	$2E
-	dc.b	$E5
-	dc.b	$32
-	dc.b	$E9
-	dc.b	$30
-	dc.b	$EB
-	dc.b	$32
-	dc.b	$2E
-	dc.b	$E5
-	dc.b	$8A
-	dc.b	$02
-	dc.b	$8B
-	dc.b	$07
-	dc.b	$88
-	dc.b	$09
-	dc.b	$83
-	dc.b	$00
+	dc.b	$2E, $E5
+
+	dc.b	$8A, $02
+	dc.b	$8B, $07
+	dc.b	$88, $09
+	dc.b	$83, $00
 	CSP_Jump	BGM02_PLR02
 
 BGM02_PLR04:
@@ -731,60 +574,44 @@ BGM02_Loop05:
 	dc.b	$26
 	dc.b	$26
 	dc.b	$27
+
 	dc.b	$8A, $04
 	dc.b	$8B, $06
 	dc.b	$89, $01
 	dc.b	$99
 	dc.b	$84, $1E
 	dc.b	$31, $DF
-	dc.b	$35, $DE
-	dc.b	$05
+	dc.b	$35, $DE, $05
 	dc.b	$00, $E3
 	dc.b	$84, $00
 	dc.b	$99
 	dc.b	$99
 	dc.b	$84, $1E
 	dc.b	$31, $DF
-	dc.b	$35, $DE
-	dc.b	$05
+	dc.b	$35, $DE, $05
 	dc.b	$00, $E3
-	dc.b	$84
-	dc.b	$00
+	dc.b	$84, $00
 	dc.b	$99
 	dc.b	$99
-	dc.b	$84
-	dc.b	$1E
-	dc.b	$31
-	dc.b	$DF
-	dc.b	$35
-	dc.b	$DE
-	dc.b	$05
-	dc.b	$00
-	dc.b	$E3
-	dc.b	$84
-	dc.b	$00
+	dc.b	$84, $1E
+	dc.b	$31, $DF
+	dc.b	$35, $DE, $05
+	dc.b	$00, $E3
+	dc.b	$84, $00
 	dc.b	$99
 	dc.b	$99
-	dc.b	$84
-	dc.b	$1E
-	dc.b	$31
-	dc.b	$DF
-	dc.b	$35
-	dc.b	$DE
-	dc.b	$05
-	dc.b	$84
-	dc.b	$00
+	dc.b	$84, $1E
+	dc.b	$31, $DF
+	dc.b	$35, $DE, $05
+	dc.b	$84, $00
 	dc.b	$99
-	dc.b	$89
-	dc.b	$FF
-	dc.b	$8B
-	dc.b	$1F
-	dc.b	$89
-	dc.b	$F4
-	dc.b	$83
-	dc.b	$03
-	dc.b	$00
-	dc.b	$E3
+
+	dc.b	$89, $FF
+	dc.b	$8B, $1F
+	dc.b	$89, $F4
+	dc.b	$83, $03
+
+	dc.b	$00, $E3
 	dc.b	$37
 	dc.b	$37
 	dc.b	$37
@@ -792,33 +619,23 @@ BGM02_Loop05:
 	dc.b	$37
 	dc.b	$37
 	dc.b	$37
-	dc.b	$39
-	dc.b	$E5
-	dc.b	$37
-	dc.b	$E3
-	dc.b	$35
-	dc.b	$E5
-	dc.b	$35
-	dc.b	$DE
-	dc.b	$12
-	dc.b	$00
-	dc.b	$E3
+	dc.b	$39, $E5
+	dc.b	$37, $E3
+	dc.b	$35, $E5
+	dc.b	$35, $DE, $12
+	dc.b	$00, $E3
 	dc.b	$37
 	dc.b	$37
 	dc.b	$37
 	dc.b	$37
 	dc.b	$37
-	dc.b	$37
-	dc.b	$E5
+	dc.b	$37, $E5
 	dc.b	$30
-	dc.b	$35
-	dc.b	$E3
-	dc.b	$39
-	dc.b	$E5
-	dc.b	$37
-	dc.b	$EB
-	dc.b	$00
-	dc.b	$E3
+	dc.b	$35, $E3
+	dc.b	$39, $E5
+	dc.b	$37, $EB
+
+	dc.b	$00, $E3
 	dc.b	$37
 	dc.b	$37
 	dc.b	$37
@@ -826,40 +643,26 @@ BGM02_Loop05:
 	dc.b	$37
 	dc.b	$37
 	dc.b	$37
-	dc.b	$39
-	dc.b	$E5
-	dc.b	$37
-	dc.b	$E3
-	dc.b	$35
-	dc.b	$E5
-	dc.b	$33
-	dc.b	$E3
+	dc.b	$39, $E5
+	dc.b	$37, $E3
+	dc.b	$35, $E5
+	dc.b	$33, $E3
 	dc.b	$32
 	dc.b	$33
+	dc.b	$35, $E9
+	dc.b	$33, $EB
 	dc.b	$35
-	dc.b	$E9
-	dc.b	$33
-	dc.b	$EB
+	dc.b	$32, $E5
+	dc.b	$35, $E9
+	dc.b	$33, $EB
 	dc.b	$35
-	dc.b	$32
-	dc.b	$E5
-	dc.b	$35
-	dc.b	$E9
-	dc.b	$33
-	dc.b	$EB
-	dc.b	$35
-	dc.b	$32
-	dc.b	$E5
-	dc.b	$9F
-	dc.b	$80
-	dc.b	$8A
-	dc.b	$FC
-	dc.b	$83
-	dc.b	$01
-	dc.b	$89
-	dc.b	$0C
-	dc.b	$8B
-	dc.b	$01
+	dc.b	$32, $E5
+
+	dc.b	$9F, $80
+	dc.b	$8A, $FC
+	dc.b	$83, $01
+	dc.b	$89, $0C
+	dc.b	$8B, $01
 	CSP_Jump	BGM02_PLR04
 
 BGM02_PLR05:
@@ -874,70 +677,40 @@ BGM02_Loop06:
 	CSP_LoopBack	$10, BGM02_Loop06
 
 	dc.b	$22
-	dc.b	$8A
-	dc.b	$04
-	dc.b	$8B
-	dc.b	$04
-	dc.b	$89
-	dc.b	$04
+	dc.b	$8A, $04
+	dc.b	$8B, $04
+	dc.b	$89, $04
 	dc.b	$99
-	dc.b	$84
-	dc.b	$1E
-	dc.b	$31
-	dc.b	$DF
-	dc.b	$35
-	dc.b	$DE
-	dc.b	$05
-	dc.b	$00
-	dc.b	$E3
-	dc.b	$84
-	dc.b	$00
+	dc.b	$84, $1E
+	dc.b	$31, $DF
+	dc.b	$35, $DE, $05
+	dc.b	$00, $E3
+	dc.b	$84, $00
 	dc.b	$99
 	dc.b	$99
-	dc.b	$84
-	dc.b	$1E
-	dc.b	$31
-	dc.b	$DF
-	dc.b	$35
-	dc.b	$DE
-	dc.b	$05
-	dc.b	$00
-	dc.b	$E3
-	dc.b	$84
-	dc.b	$00
+	dc.b	$84, $1E
+	dc.b	$31, $DF
+	dc.b	$35, $DE, $05
+	dc.b	$00, $E3
+	dc.b	$84, $00
 	dc.b	$99
 	dc.b	$99
-	dc.b	$84
-	dc.b	$1E
-	dc.b	$31
-	dc.b	$DF
-	dc.b	$35
-	dc.b	$DE
-	dc.b	$05
-	dc.b	$00
-	dc.b	$E3
-	dc.b	$84
-	dc.b	$00
+	dc.b	$84, $1E
+	dc.b	$31, $DF
+	dc.b	$35, $DE, $05
+	dc.b	$00, $E3
+	dc.b	$84, $00
 	dc.b	$99
 	dc.b	$99
-	dc.b	$84
-	dc.b	$1E
-	dc.b	$31
-	dc.b	$DF
-	dc.b	$35
-	dc.b	$DE
-	dc.b	$05
-	dc.b	$84
-	dc.b	$00
+	dc.b	$84, $1E
+	dc.b	$31, $DF
+	dc.b	$35, $DE, $05
+	dc.b	$84, $00
 	dc.b	$99
-	dc.b	$89
-	dc.b	$FC
-	dc.b	$8B
-	dc.b	$1F
-	dc.b	$83
-	dc.b	$03
-	dc.b	$00
-	dc.b	$E3
+	dc.b	$89, $FC
+	dc.b	$8B, $1F
+	dc.b	$83, $03
+	dc.b	$00, $E3
 	dc.b	$2E
 	dc.b	$2E
 	dc.b	$2E
@@ -945,33 +718,22 @@ BGM02_Loop06:
 	dc.b	$2E
 	dc.b	$2E
 	dc.b	$2E
-	dc.b	$30
-	dc.b	$E5
+	dc.b	$30, $E5
+	dc.b	$2E, $E3
+	dc.b	$2D, $E5
+	dc.b	$2D, $DE, $12
+	dc.b	$00, $E3
 	dc.b	$2E
-	dc.b	$E3
+	dc.b	$2E
+	dc.b	$2E
+	dc.b	$2E
+	dc.b	$2E
+	dc.b	$2E, $E5
 	dc.b	$2D
-	dc.b	$E5
-	dc.b	$2D
-	dc.b	$DE
-	dc.b	$12
-	dc.b	$00
-	dc.b	$E3
-	dc.b	$2E
-	dc.b	$2E
-	dc.b	$2E
-	dc.b	$2E
-	dc.b	$2E
-	dc.b	$2E
-	dc.b	$E5
-	dc.b	$2D
-	dc.b	$2D
-	dc.b	$E3
-	dc.b	$2D
-	dc.b	$E5
-	dc.b	$2D
-	dc.b	$EB
-	dc.b	$00
-	dc.b	$E3
+	dc.b	$2D, $E3
+	dc.b	$2D, $E5
+	dc.b	$2D, $EB
+	dc.b	$00, $E3
 	dc.b	$2E
 	dc.b	$2E
 	dc.b	$2E
@@ -979,36 +741,23 @@ BGM02_Loop06:
 	dc.b	$2E
 	dc.b	$2E
 	dc.b	$2E
-	dc.b	$30
-	dc.b	$E5
-	dc.b	$2E
-	dc.b	$E3
-	dc.b	$2D
-	dc.b	$E5
-	dc.b	$2D
-	dc.b	$E3
+	dc.b	$30, $E5
+	dc.b	$2E, $E3
+	dc.b	$2D, $E5
+	dc.b	$2D, $E3
 	dc.b	$2B
 	dc.b	$2D
+	dc.b	$2E, $E9
+	dc.b	$2D, $EB
 	dc.b	$2E
-	dc.b	$E9
-	dc.b	$2D
-	dc.b	$EB
+	dc.b	$2B, $E5
+	dc.b	$2E, $E9
+	dc.b	$2D, $EB
 	dc.b	$2E
 	dc.b	$2B
 	dc.b	$E5
-	dc.b	$2E
-	dc.b	$E9
-	dc.b	$2D
-	dc.b	$EB
-	dc.b	$2E
-	dc.b	$2B
-	dc.b	$E5
-	dc.b	$9F
-	dc.b	$40
-	dc.b	$8A
-	dc.b	$FC
-	dc.b	$83
-	dc.b	$01
-	dc.b	$8B
-	dc.b	$01
+	dc.b	$9F, $40
+	dc.b	$8A, $FC
+	dc.b	$83, $01
+	dc.b	$8B, $01
 	CSP_Jump	BGM02_PLR05

@@ -2546,38 +2546,38 @@ ptr_0FD4:
 	dc.b $F0
 
 ptr_0FDC:
-	dc.b $7F
-	dc.b $58
-	dc.b $54
-	dc.b $50
-	dc.b $4C
-	dc.b $48
-	dc.b $44
-	dc.b $40
-	dc.b $3C
-	dc.b $38
-	dc.b $34
-	dc.b $30
-	dc.b $2C
-	dc.b $28
-	dc.b $24
-	dc.b $20
-	dc.b $1E
-	dc.b $1C
-	dc.b $1A
-	dc.b $18
-	dc.b $16
-	dc.b $14
-	dc.b $12
-	dc.b $10
-	dc.b $0E
-	dc.b $0C
-	dc.b $0A
-	dc.b $08
-	dc.b $06
-	dc.b $04
-	dc.b $02
-	dc.b $00
+	dc.b $7F	; $00
+	dc.b $58	; $01
+	dc.b $54	; $02
+	dc.b $50	; $03
+	dc.b $4C	; $04
+	dc.b $48	; $05
+	dc.b $44	; $06
+	dc.b $40	; $07
+	dc.b $3C	; $08
+	dc.b $38	; $09
+	dc.b $34	; $0A
+	dc.b $30	; $0B
+	dc.b $2C	; $0C
+	dc.b $28	; $0D
+	dc.b $24	; $0E
+	dc.b $20	; $0F
+	dc.b $1E	; $10
+	dc.b $1C	; $11
+	dc.b $1A	; $12
+	dc.b $18	; $13
+	dc.b $16	; $14
+	dc.b $14	; $15
+	dc.b $12	; $16
+	dc.b $10	; $17
+	dc.b $0E	; $18
+	dc.b $0C	; $19
+	dc.b $0A	; $1A
+	dc.b $08	; $1B
+	dc.b $06	; $1C
+	dc.b $04	; $1D
+	dc.b $02	; $1E
+	dc.b $00	; $1F
 ; ptr_0FFC:
 EffectsList:
 	ptrZ80 sub_101C
