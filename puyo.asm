@@ -1753,7 +1753,7 @@ pal_titleScreenLogo_cycle:
 	incbin "art/palettes/title/logo_green.bin"
 	incbin "art/palettes/title/logo_red.bin"
 	incbin "art/palettes/title/logo_yellow.bin"
-	incbin "art/palettes/title/logo_lightBlue.bin"
+	incbin "art/palettes/title/logo_lightblue.bin"
 	incbin "art/palettes/title/logo_purple.bin"
 pal_ruinsBattle:
 	incbin "art/palettes/boards/ruins.bin"
@@ -2507,7 +2507,7 @@ ObjSys_InterpolateY:
 loc_00002D34:
 	CMPI.b	#cutID_ZohDaimaoh, rOnePlayer_CurCutscene
 	BNE.w	SndDrv_PlayPlacePuyo
-	TST.b	sPlayer_IsCpu(A0)
+	TST.b	sPlayer_BattleSide(A0)
 	BEQ.w	SndDrv_PlayPlacePuyo
 	MOVE.b	#sfxID_MajorGarbagePuyoFall1, D0
 	JSR	SndDrv_QueueSoundEffect
@@ -2570,7 +2570,7 @@ Battle_PlayWarningMusicIfStoryMode:
 	BEQ.w	@IsStoryMode
 	RTS
 @IsStoryMode:
-	TST.b	sPlayer_IsCpu(A0)
+	TST.b	sPlayer_BattleSide(A0)
 	BEQ.w	@IsNotCpu
 	RTS
 	
@@ -2775,7 +2775,7 @@ loc_00003070:
 	LEA	Battle_PlayerObjStart, A1
 	BSR.w	ObjSys_InitObjWithFunc
 	MOVE.b	#$F1, $0(A1)
-	MOVE.b	#0, sPlayer_IsCpu(A1)
+	MOVE.b	#0, sPlayer_BattleSide(A1)
 	MOVE.b	#3, $7(A1)
 	MOVE.l	$00FF187A, $A(A1)
 	MOVE.w	$00FF187E, $16(A1)
@@ -2785,7 +2785,7 @@ loc_00003070:
 	LEA	Battle_PlayerObjStart, A1
 	BSR.w	ObjSys_InitObjWithFunc
 	MOVE.b	#$F2, $0(A1)
-	MOVE.b	#1, sPlayer_IsCpu(A1)
+	MOVE.b	#1, sPlayer_BattleSide(A1)
 	MOVE.b	#3, $7(A1)
 	MOVE.l	A1, sPlayer_Opponent(A2)
 	MOVE.l	A2, sPlayer_Opponent(A1)
@@ -2824,7 +2824,7 @@ Battle_PlayerObjStart:
 	JSR	loc_0000F134
 	BSR.w	loc_00003A04 ; Load pieces into piece queue?
 	MOVE.b	$00FF1888, D0
-	CMP.b	$2A(A0), D0
+	CMP.b	sPlayer_BattleSide(A0), D0
 	BEQ.w	loc_0000319A
 	BTST.b	#GameModeID_VS, rCurGameMode
 	BEQ.w	loc_0000319A
@@ -2832,10 +2832,10 @@ Battle_PlayerObjStart:
 
 loc_0000319A:
 	CLR.w	D0
-	MOVE.b	sPlayer_IsCpu(A0), D0
+	MOVE.b	sPlayer_BattleSide(A0), D0
 	LEA	$00FF18C8, A1
 	MOVE.b	#0, (A1,D0.w)
-	BSR.w	loc_00004B26
+	BSR.w	Battle_ClearBoardColorAnim
 	ORI	#$0700, SR
 	ANDI	#$F8FF, SR
 	CLR.l	D0
@@ -3566,7 +3566,7 @@ loc_00003BB2:
 	BNE.w	loc_00003BBC
 	RTS
 loc_00003BBC:
-	BSR.w	loc_00005022
+	BSR.w	Battle_GetBoardPointers
 	ADDA.l	#$0000000C, A2
 	LEA	$00FF18B4, A3
 	BSR.w	loc_00003CE0
@@ -3723,7 +3723,7 @@ loc_00003D98:
 	BRA.w	loc_00004576
 loc_00003DBE:
 	MOVE.w	$26(A0), $28(A0)
-	BSR.w	loc_00005022
+	BSR.w	Battle_GetBoardPointers
 	ANDI.w	#$007F, D0
 	MOVE.w	D0, $2C(A0)
 	BSR.w	ObjSys_UpdateObjNextOpTimer
@@ -3811,7 +3811,7 @@ loc_00003EEC:
 	ANDI	#$FFFE, SR
 	RTS
 loc_00003EF6:
-	BSR.w	loc_00005022
+	BSR.w	Battle_GetBoardPointers
 	MOVEA.l	A2, A3
 	ADDA.l	#$00000138, A3
 	MOVE.w	#$0053, D0
@@ -3820,7 +3820,7 @@ loc_00003F06:
 	DBF	D0, loc_00003F06
 	RTS
 loc_00003F0E:
-	BSR.w	loc_00005022
+	BSR.w	Battle_GetBoardPointers
 	ADDA.l	#$00000018, A2
 	MOVEA.l	A2, A3
 	ADDA.l	#$00000090, A3
@@ -3847,7 +3847,7 @@ loc_00003F4C:
 	ANDI	#$F8FF, SR
 	RTS
 loc_00003F62:
-	BSR.w	loc_00005022
+	BSR.w	Battle_GetBoardPointers
 	BSR.w	loc_00005064
 	ADDQ.w	#8, D0
 	MOVE.w	D0, D2
@@ -4140,7 +4140,7 @@ loc_000042F8:
 	dc.b	$FE
 	dc.b	$00 
 loc_00004302:
-	BSR.w	loc_00005022
+	BSR.w	Battle_GetBoardPointers
 	MOVEA.l	A2, A3
 	ADDA.l	#$0000000C, A2
 	ADDA.l	#$000001E0, A3
@@ -4182,7 +4182,7 @@ loc_0000436E:
 	CMPI.b	#$1A, D1
 	BEQ.w	loc_000078BA
 	MOVEM.l	D1/D0, -(A7)
-	BSR.w	loc_00005022
+	BSR.w	Battle_GetBoardPointers
 	MOVEM.l	(A7)+, D0/D1
 	TST.b	$1C(A2)
 	BEQ.w	loc_0000439C
@@ -4791,12 +4791,14 @@ loc_00004B02:
 	ANDI	#$F8FF, SR
 loc_00004B24:
 	RTS
-loc_00004B26:
-	BSR.w	loc_00005022
-	MOVE.w	#$0053, D0
-loc_00004B2E:
+
+; Clears the Color/Anim segment of a battle board with 00FF
+Battle_ClearBoardColorAnim:
+	BSR.w	Battle_GetBoardPointers
+	MOVE.w	#$0053, D0 ; Segment size
+@Loop:
 	MOVE.w	#$00FF, (A2)+
-	DBF	D0, loc_00004B2E
+	DBF	D0, @Loop
 	RTS
 	
 ; In prototype footage of the game, the record screen makes mention of a mission mode not seen in the final arcade
@@ -4810,7 +4812,7 @@ loc_00004B2E:
 	rts
 @LoadTable:
 	MOVEM.l	A2, -(A7)
-	suba.l #$48, a2
+	suba.l #$48, a2 ; Go back 24 words, to halfway point of board
 	clr.w d0
 	move.b (rMissionMode_CurBoard), d0
 	subq.b #1, d0
@@ -4828,11 +4830,29 @@ loc_00004B2E:
 	rts
 MissionMode_BoardTable:
 	; Board 1
-	dc.b	$00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $80, $90, $00, $00, $00, $00, $80, $90, $00, $00, $00, $00, $D0, $80, $90, $00, $00, $D0, $D0, $80, $90, $00, $00, $05, $03
+	dc.b	$00, $00, $00, $00, $00, $00
+	dc.b 	$00, $00, $00, $00, $00, $00
+	dc.b 	$00, $80, $90, $00, $00, $00
+	dc.b 	$00, $80, $90, $00, $00, $00
+	dc.b 	$00, $D0, $80, $90, $00, $00
+	dc.b 	$D0, $D0, $80, $90, $00, $00
+	dc.b 	$05, $03
 	; Board 2
-	dc.b	$00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $B0, $C0, $00, $00, $00, $00, $D0, $B0, $C0, $00, $00, $00, $D0, $B0, $C0, $00, $00, $00, $D0, $B0, $C0, $00, $00, $05, $04 
+	dc.b	$00, $00, $00, $00, $00, $00
+	dc.b 	$00, $00, $00, $00, $00, $00
+	dc.b 	$00, $B0, $C0, $00, $00, $00
+	dc.b 	$00, $D0, $B0, $C0, $00, $00
+	dc.b 	$00, $D0, $B0, $C0, $00, $00
+	dc.b 	$00, $D0, $B0, $C0, $00, $00
+	dc.b 	$05, $04 
 	; Board 3
-	dc.b	$00, $00, $00, $C0, $00, $00, $00, $00, $00, $90, $00, $00, $00, $00, $80, $90, $00, $B0, $00, $00, $D0, $80, $00, $B0, $00, $D0, $80, $90, $00, $C0, $C0, $D0, $80, $90, $B0, $B0, $05, $00
+	dc.b	$00, $00, $00, $C0, $00, $00
+	dc.b 	$00, $00, $00, $90, $00, $00
+	dc.b 	$00, $00, $80, $90, $00, $B0
+	dc.b 	$00, $00, $D0, $80, $00, $B0
+	dc.b 	$00, $D0, $80, $90, $00, $C0
+	dc.b 	$C0, $D0, $80, $90, $B0, $B0
+	dc.b 	$05, $00
 
 GetMainControllerHeld:
 	MOVE.w	rPad1Held, D0
@@ -4901,7 +4921,7 @@ loc_00004CC2:
 loc_00004CC4:
 	dc.b	$40, $10, $20, $FF, $00, $40, $20, $40 
 loc_00004CCC:
-	BSR.w	loc_00005022
+	BSR.w	Battle_GetBoardPointers
 	MOVE.w	D0, D1
 	MOVEQ	#0, D2
 	MOVEQ	#0, D3
@@ -5011,7 +5031,7 @@ loc_00004E0C:
 	dc.b	$11
 	dc.b	$12, $14 
 loc_00004E12:
-	BSR.w	loc_00005022
+	BSR.w	Battle_GetBoardPointers
 	ADDA.l	#$00000018, A2
 	MOVEA.l	A2, A3
 	ADDA.l	#$00000090, A3
@@ -5065,7 +5085,7 @@ loc_00004E98:
 loc_00004EA2:
 	dc.w	$000C, $FFF4, $0002, $FFFE 
 loc_00004EAA:
-	BSR.w	loc_00005022
+	BSR.w	Battle_GetBoardPointers
 	ADDA.l	#$00000018, A2
 	MOVEA.l	A2, A3
 	ADDA.l	#$00000090, A3
@@ -5183,7 +5203,7 @@ loc_00004FE4:
 	MOVEM.l	D3/D2, -(A7)
 	MOVE.w	D0, D2
 	MOVE.w	D1, D3
-	BSR.w	loc_00005022
+	BSR.w	Battle_GetBoardPointers
 	LSL.b	#1, D3
 	MOVE.w	D2, D1
 	ADD.w	D3, D1
@@ -5205,22 +5225,23 @@ loc_0000500C:
 	MOVEM.l	(A7)+, D0/D1
 	RTS
 
-loc_00005022:
+; This grabs the RAM and VRAM pointers for each board.
+Battle_GetBoardPointers:
 	MOVEM.l	D1, -(A7)
 	CLR.w	D1
 	MOVE.b	rCurMainPlayer, D1
 	LSL.b	#1, D1
-	OR.b	$2A(A0), D1
+	OR.b	sPlayer_BattleSide(A0), D1
 	LSL.b	#3, D1
-	MOVEA.l	loc_00005044(PC,D1.w), A2
-	MOVE.w	loc_00005044+4(PC,D1.w), D0
+	MOVEA.l	@Pointers(PC,D1.w), A2
+	MOVE.w	@Pointers+4(PC,D1.w), D0
 	MOVEM.l	(A7)+, D1
 	RTS
-loc_00005044:
-	dc.l	$00FF1C80, $C1040000
-	dc.l  $00FF1FEA, $C1340000
-	dc.l  $00FF1C80, $C1340000
-	dc.l  $00FF1FEA, $C1040000
+@Pointers:
+	dc.l  rPlayer1Board, $C1040000
+	dc.l  rPlayer2Board, $C1340000
+	dc.l  rPlayer1Board, $C1340000
+	dc.l  rPlayer2Board, $C1040000
 
 loc_00005064:
 	CLR.w	D1
@@ -6142,7 +6163,7 @@ loc_000063A0:
 	MOVE.b	#0, $6(A0)
 	BRA.b	loc_0000637C
 loc_000063BA:
-	BSR.w	loc_00005022
+	BSR.w	Battle_GetBoardPointers
 	ADDA.l	#$00000018, A2
 	MOVE.w	#$008E, D0
 loc_000063C8:
@@ -6167,7 +6188,7 @@ loc_000063E2:
 	MOVE.l	#loc_00006F94, $32(A1)
 	MOVE.b	#$FF, $8(A1)
 loc_00006416:
-	BSR.w	loc_00005022
+	BSR.w	Battle_GetBoardPointers
 	ADDA.l	#$00000018, A2
 	ANDI.w	#$007F, D0
 	MOVE.w	D0, D2
@@ -6211,12 +6232,12 @@ loc_000064A6:
 	BEQ.w	loc_000064BC
 	RTS
 loc_000064BC:
-	BSR.w	loc_00004B26
+	BSR.w	Battle_ClearBoardColorAnim
 	ORI	#$0700, SR
 	BSR.w	loc_00004CCC
 	ANDI	#$F8FF, SR
 	BSR.w	ObjSys_UpdateObjNextOpTimer
-	BSR.w	loc_00005022
+	BSR.w	Battle_GetBoardPointers
 	ANDI.w	#$007F, D0
 	MOVE.w	#5, D1
 	LEA	rScrollYScanFront, A2
@@ -6463,7 +6484,7 @@ loc_000068A4:
 	BEQ.w	loc_000068B4
 	RTS
 loc_000068B4:
-	BSR.w	loc_00004B26
+	BSR.w	Battle_ClearBoardColorAnim
 	ORI	#$0700, SR
 	BSR.w	loc_00004CCC
 	ANDI	#$F8FF, SR
@@ -6743,7 +6764,7 @@ loc_00006D36:
 	RTS
 
 loc_00006D46:
-	BSR.w	loc_00004B26
+	BSR.w	Battle_ClearBoardColorAnim
 	ORI	#$0700, SR
 	BSR.w	loc_00004CCC
 	ANDI	#$F8FF, SR
@@ -6752,7 +6773,7 @@ loc_00006D56:
 	BSR.w	ObjSys_UpdateObjNextOpTimer
 	MOVE.b	$00FF1883, D0
 	EORI.b	#3, D0
-	BEQ.w	loc_00006E16
+	BEQ.w	loc_00006E16 ; Something related to ending a battle early?
 	BSR.w	loc_00004C0A
 	BTST.l	#7, D0
 	BEQ.w	loc_00006D88
@@ -6792,7 +6813,7 @@ loc_00006DC8:
 	MOVE.b	#5, D0
 	JSR	Video_QueueBgMapSpecial
 	BSR.w	loc_00006E2A
-	BSR.w	loc_00004B26
+	BSR.w	Battle_ClearBoardColorAnim
 	ORI	#$0700, SR
 	BSR.w	loc_00004CCC
 	ANDI	#$F8FF, SR
@@ -7405,7 +7426,7 @@ loc_000074A0:
 	BMI.w	loc_00007504
 	CMPI.w	#2, $1E(A1)
 	BCS.w	loc_00007504
-	JSR	loc_00005022
+	JSR	Battle_GetBoardPointers
 	MOVEA.l	A2, A3
 	ADDA.l	#$00000294, A2
 	ADDA.l	#$0000029E, A3
@@ -7510,7 +7531,7 @@ loc_0000763C:
 loc_0000764C:
 	MOVE.b	#sfxID_PlacePuyo, D0	
 	BSR.w	SndDrv_QueueSoundEffect	
-	BSR.w	loc_00005022	
+	BSR.w	Battle_GetBoardPointers	
 	MOVE.w	$1A(A0), D0	
 	ADDQ.w	#1, $1C(A0)	
 	MOVE.w	$1C(A0), D1	
@@ -7546,7 +7567,7 @@ loc_000076B4:
 	BEQ.w	loc_000076D2	
 	RTS	
 loc_000076D2:
-	BSR.w	loc_00005022	
+	BSR.w	Battle_GetBoardPointers	
 	MOVE.w	$26(A0), D0	
 	MOVE.b	$36(A0), (A2,D0.w)	
 	ORI	#$0700, SR	
@@ -7616,7 +7637,7 @@ loc_000077E0:
 	MOVE.b	#$FF, $00FF18C7	
 	BRA.w	ObjSys_DeleteObjectA0	
 loc_000077FE:
-	BSR.w	loc_00005022	
+	BSR.w	Battle_GetBoardPointers	
 	LEA	loc_000078A6, A1	
 	EORI.b	#$80, $7(A0)	
 	BSR.w	UpdateRNG	
@@ -7717,7 +7738,7 @@ loc_00007962:
 loc_00007986:
 	RTS
 loc_00007988:
-	BSR.w	loc_00005022
+	BSR.w	Battle_GetBoardPointers
 	MOVE.w	$1A(A0), D0
 	LSL.w	#1, D0
 	CLR.w	(A2,D0.w)
@@ -7791,7 +7812,7 @@ loc_00007A9C:
 	RTS
 loc_00007AB0:
 	MOVE.w	D0, $1E(A0)
-	BSR.w	loc_00005022
+	BSR.w	Battle_GetBoardPointers
 	MOVE.w	$26(A0), D0
 	MOVEM.l	D0, -(A7)
 	BSR.w	loc_00007AEE
@@ -7870,7 +7891,7 @@ loc_00007BC2:
 	bcs.w ObjSys_DeleteObjectA0
 	bra.w ObjSys_UpdateObjAnim
 loc_00007BD2:
-	BSR.w	loc_00005022
+	BSR.w	Battle_GetBoardPointers
 	MOVE.w	D0, D1
 	ANDI.w	#$007F, D1
 	MOVE.w	$1A(A0), D2
@@ -8109,7 +8130,7 @@ loc_00007F1A:
 	BNE.w	loc_00007F5C
 	TST.w	$16(A0)
 	BEQ.w	loc_00007F5C
-	BSR.w	loc_00005022
+	BSR.w	Battle_GetBoardPointers
 	ADDA.l	#$00000294, A2
 	TST.w	$8(A2)
 	BNE.w	loc_00007F5C
@@ -8610,7 +8631,7 @@ loc_00008628:
 	SWAP	D0
 	JMP	Video_QueueBgMapSpecial
 loc_0000863E:
-	BSR.w	loc_00005022
+	BSR.w	Battle_GetBoardPointers
 	ADDA.l	#$000001E0, A2
 	BSR.w	loc_00008766
 	BSR.w	loc_000080C8
@@ -10467,7 +10488,7 @@ pal_segaPart2:
 art_segaLogo:
 	incbin "art/art/sega/sega_logo.unc"
 ;bgmap_segaLogo_unused:
-	incbin "art/bg_mappings/sega/logo_unused.bgword"
+	incbin "build_cache/art/bg_mappings/sega/logo_unused.bgword"
 	
 ; Object initialized by StaffCredits_Init
 StaffCredits_LoadTextObj:
@@ -11494,7 +11515,7 @@ loc_0000B5BC:
 loc_0000B5BE:
 	dc.w 	$8500, $CC3A, $A500, $CC3A, $8500, $CC0A, $A500
 loc_0000B5CC:
-	BSR.w	loc_00005022
+	BSR.w	Battle_GetBoardPointers
 	MOVE.w	D0, D5
 	ADDI.w	#$0606, D5
 	LEA	loc_0000B718, A1
@@ -11502,7 +11523,7 @@ loc_0000B5CC:
 	MOVE.b	$B(A0), D0
 	ADDI.b	#$21, D0
 	BSR.w	loc_0000B7AA
-	BSR.w	loc_00005022
+	BSR.w	Battle_GetBoardPointers
 	MOVE.w	D0, D5
 	ADDI.w	#$0702, D5
 	LEA	loc_0000B71E, A1
@@ -11591,7 +11612,7 @@ loc_0000B71E:
 	dc.b	$00 
 loc_0000B72A:
 	MOVEM.l	D0, -(A7)
-	BSR.w	loc_00005022
+	BSR.w	Battle_GetBoardPointers
 	MOVE.w	D0, D5
 	ADDI.w	#$0888, D5
 	MOVEM.l	(A7)+, D2
@@ -16212,7 +16233,7 @@ loc_0000F128:
 loc_0000F134:
 	MOVE.b	rCurGameMode, D2
 	OR.b	rOnePlayer_CurStage, D2
-	OR.b	$2A(A0), D2
+	OR.b	sPlayer_BattleSide(A0), D2
 	BNE.w	loc_0000F18A
 	LEA	loc_0000F18C, A1
 	JSR	loc_00002AB0
@@ -16279,7 +16300,7 @@ loc_0000F240:
 	BEQ.w	loc_0000F254
 	LEA	$00FF1A7E, A1
 loc_0000F254:
-	JSR	loc_00005022
+	JSR	Battle_GetBoardPointers
 	MOVE.w	#5, D0
 	MOVE.w	#$009C, D1
 loc_0000F262:
@@ -16399,7 +16420,7 @@ loc_0000F3BE:
 loc_0000F3CA:
 	RTS
 loc_0000F3CC:
-	JSR	loc_00005022
+	JSR	Battle_GetBoardPointers
 	LEA	$00FF18D4, A1
 	TST.b	$2A(A0)
 	BEQ.w	loc_0000F3E6
@@ -16854,7 +16875,7 @@ loc_0000F9E8:
 	BCS.w	loc_0000F9F2
 	RTS
 loc_0000F9F2:
-	JSR	loc_00005022
+	JSR	Battle_GetBoardPointers
 	MOVEA.l	A2, A3
 	MOVEA.l	A2, A4
 	MOVEA.l	A2, A5
@@ -17110,7 +17131,7 @@ loc_0000FD5F:
 	dc.b 	$01, $01, $03, $02, $03, $03, $03, $04
 	dc.b 	$03, $05, $03
 loc_0000FD8A:
-	JSR	loc_00005022
+	JSR	Battle_GetBoardPointers
 	ADDA.l	#$0000029E, A2
 	MOVE.w	#$000A, D0
 	LEA	loc_0000FDBA, A3
@@ -17129,7 +17150,7 @@ loc_0000FDB4:
 loc_0000FDBA:
 	dc.w	$FFFE, $FFFC, $FFFA, $0000, $FFFE, $FFFC, $0000, $FFFE, $0000, $0000, $0002, $0000, $0002, $0004, $0000 
 loc_0000FDD8:
-	JSR	loc_00005022
+	JSR	Battle_GetBoardPointers
 	MOVEA.l	A2, A3
 	MOVEA.l	A2, A4
 	MOVEA.l	A2, A5
@@ -17186,7 +17207,7 @@ loc_0000FE66:
 	BEQ.w	loc_0000FE80
 	RTS
 loc_0000FE80:
-	JSR	loc_00005022
+	JSR	Battle_GetBoardPointers
 	ADDA.l	#$00000294, A2
 	MOVEA.l	A2, A3
 	ADDA.l	#$FFFFFC96, A3
@@ -17205,7 +17226,7 @@ loc_0000FEB8:
 	BCS.w	loc_0000FEC2
 	RTS
 loc_0000FEC2:
-	JSR	loc_00005022
+	JSR	Battle_GetBoardPointers
 	MOVEA.l	A2, A3
 	MOVEA.l	A2, A4
 	MOVEA.l	A2, A5
@@ -17935,7 +17956,7 @@ loc_000105CC:
 loc_0001062A:
 	CLR.l	D0
 	BSR.w	loc_00008832
-	JSR	loc_00004B26
+	JSR	Battle_ClearBoardColorAnim
 	MOVE.w	#0, D3
 	MOVE.w	#$FF38, D4
 	JSR	loc_00003A08
@@ -18029,11 +18050,11 @@ loc_000107B8:
 	BEQ.w	loc_000107E8
 	RTS
 loc_000107E8:
-	JSR	loc_00004B26
+	JSR	Battle_ClearBoardColorAnim
 	ORI	#$0700, SR
 	JSR	loc_00004CCC
 	ANDI	#$F8FF, SR
-	JSR	loc_00005022
+	JSR	Battle_GetBoardPointers
 	ANDI.w	#$007F, D0
 	MOVE.w	#5, D1
 	LEA	rScrollYScanFront, A2
@@ -18192,7 +18213,7 @@ loc_00010998:
 	RTS
 loc_000109BA:
 	MOVE.b	#0, $27(A0)
-	JSR	loc_00004B26
+	JSR	Battle_ClearBoardColorAnim
 	MOVE.w	#$0023, D0
 	LEA	tbl_00010A2C_end, A1
 loc_000109D0:
@@ -18816,7 +18837,7 @@ sprMappings_tutorial:
 sprMappings_title:
 	include "art/sprite_mappings/title/title.asm"
 sprMappings_twoPlayer:
-	include "art/sprite_mappings/twoPlayer/sprites.asm"
+	include "art/sprite_mappings/twoplayer/sprites.asm"
 sprMappings_demoControls:
 	include "art/sprite_mappings/demo/controls.asm"
 sprMappings_unk6:
@@ -19431,7 +19452,7 @@ loc_00014B54:
 	MOVE.w	$2(A2), D0
 	ADDA.l	D0, A0
 	BCLR.b	#4, $7(A0)
-	JSR	loc_00005022
+	JSR	Battle_GetBoardPointers
 	MOVEA.l	A2, A3
 	MOVEA.l	A2, A4
 	ADDI.w	#$0A14, D0
@@ -20387,56 +20408,56 @@ Video_SetVRAMAddressRead:
 
 ; Frame 1 seems to be included twice for each of these.  Need to investigate why.
 bgmap_grassCrumbleFloor:
-	incbin "art/bg_mappings/boards/floor_crumble/grass/frame_1.bgbyte"
-	incbin "art/bg_mappings/boards/floor_crumble/grass/frame_2.bgbyte"
-	incbin "art/bg_mappings/boards/floor_crumble/grass/frame_3.bgbyte"
-	incbin "art/bg_mappings/boards/floor_crumble/grass/frame_4.bgbyte"
-	incbin "art/bg_mappings/boards/floor_crumble/grass/frame_5.bgbyte"
-	incbin "art/bg_mappings/boards/floor_crumble/grass/frame_1.bgbyte"
-	incbin "art/bg_mappings/boards/floor_crumble/grass/board_top.bgbyte"
+	incbin "build_cache/art/bg_mappings/boards/floor_crumble/grass/frame_1.bgbyte"
+	incbin "build_cache/art/bg_mappings/boards/floor_crumble/grass/frame_2.bgbyte"
+	incbin "build_cache/art/bg_mappings/boards/floor_crumble/grass/frame_3.bgbyte"
+	incbin "build_cache/art/bg_mappings/boards/floor_crumble/grass/frame_4.bgbyte"
+	incbin "build_cache/art/bg_mappings/boards/floor_crumble/grass/frame_5.bgbyte"
+	incbin "build_cache/art/bg_mappings/boards/floor_crumble/grass/frame_1.bgbyte"
+	incbin "build_cache/art/bg_mappings/boards/floor_crumble/grass/board_top.bgbyte"
 bgmap_stoneCrumbleFloor:
-	incbin "art/bg_mappings/boards/floor_crumble/ruins/frame_1.bgbyte"
-	incbin "art/bg_mappings/boards/floor_crumble/ruins/frame_2.bgbyte"
-	incbin "art/bg_mappings/boards/floor_crumble/ruins/frame_3.bgbyte"
-	incbin "art/bg_mappings/boards/floor_crumble/ruins/frame_4.bgbyte"
-	incbin "art/bg_mappings/boards/floor_crumble/ruins/frame_5.bgbyte"
-	incbin "art/bg_mappings/boards/floor_crumble/ruins/frame_1.bgbyte"
-	incbin "art/bg_mappings/boards/floor_crumble/ruins/board_top.bgbyte"
+	incbin "build_cache/art/bg_mappings/boards/floor_crumble/ruins/frame_1.bgbyte"
+	incbin "build_cache/art/bg_mappings/boards/floor_crumble/ruins/frame_2.bgbyte"
+	incbin "build_cache/art/bg_mappings/boards/floor_crumble/ruins/frame_3.bgbyte"
+	incbin "build_cache/art/bg_mappings/boards/floor_crumble/ruins/frame_4.bgbyte"
+	incbin "build_cache/art/bg_mappings/boards/floor_crumble/ruins/frame_5.bgbyte"
+	incbin "build_cache/art/bg_mappings/boards/floor_crumble/ruins/frame_1.bgbyte"
+	incbin "build_cache/art/bg_mappings/boards/floor_crumble/ruins/board_top.bgbyte"
 bgmap_cabinCrumbleFloor:
-	incbin "art/bg_mappings/boards/floor_crumble/cabin/frame_1.bgbyte"
-	incbin "art/bg_mappings/boards/floor_crumble/cabin/frame_2.bgbyte"
-	incbin "art/bg_mappings/boards/floor_crumble/cabin/frame_3.bgbyte"
-	incbin "art/bg_mappings/boards/floor_crumble/cabin/frame_4.bgbyte"
-	incbin "art/bg_mappings/boards/floor_crumble/cabin/frame_5.bgbyte"
-	incbin "art/bg_mappings/boards/floor_crumble/cabin/frame_1.bgbyte"
-	incbin "art/bg_mappings/boards/floor_crumble/cabin/board_top.bgbyte"
+	incbin "build_cache/art/bg_mappings/boards/floor_crumble/cabin/frame_1.bgbyte"
+	incbin "build_cache/art/bg_mappings/boards/floor_crumble/cabin/frame_2.bgbyte"
+	incbin "build_cache/art/bg_mappings/boards/floor_crumble/cabin/frame_3.bgbyte"
+	incbin "build_cache/art/bg_mappings/boards/floor_crumble/cabin/frame_4.bgbyte"
+	incbin "build_cache/art/bg_mappings/boards/floor_crumble/cabin/frame_5.bgbyte"
+	incbin "build_cache/art/bg_mappings/boards/floor_crumble/cabin/frame_1.bgbyte"
+	incbin "build_cache/art/bg_mappings/boards/floor_crumble/cabin/board_top.bgbyte"
 bgmap_puzzleCrumbleFloor1P:
-	incbin "art/bg_mappings/boards/floor_crumble/puzzle/1p_frame_1.bgbyte"
-	incbin "art/bg_mappings/boards/floor_crumble/puzzle/1p_frame_2.bgbyte"
-	incbin "art/bg_mappings/boards/floor_crumble/puzzle/1p_frame_3.bgbyte"
-	incbin "art/bg_mappings/boards/floor_crumble/puzzle/1p_frame_4.bgbyte"
-	incbin "art/bg_mappings/boards/floor_crumble/puzzle/1p_frame_5.bgbyte"
-	incbin "art/bg_mappings/boards/floor_crumble/puzzle/1p_frame_1.bgbyte"
-	incbin "art/bg_mappings/boards/floor_crumble/puzzle/1p_board_top.bgbyte"
+	incbin "build_cache/art/bg_mappings/boards/floor_crumble/puzzle/1p_frame_1.bgbyte"
+	incbin "build_cache/art/bg_mappings/boards/floor_crumble/puzzle/1p_frame_2.bgbyte"
+	incbin "build_cache/art/bg_mappings/boards/floor_crumble/puzzle/1p_frame_3.bgbyte"
+	incbin "build_cache/art/bg_mappings/boards/floor_crumble/puzzle/1p_frame_4.bgbyte"
+	incbin "build_cache/art/bg_mappings/boards/floor_crumble/puzzle/1p_frame_5.bgbyte"
+	incbin "build_cache/art/bg_mappings/boards/floor_crumble/puzzle/1p_frame_1.bgbyte"
+	incbin "build_cache/art/bg_mappings/boards/floor_crumble/puzzle/1p_board_top.bgbyte"
 bgmap_puzzleCrumbleFloor2P:
-	incbin "art/bg_mappings/boards/floor_crumble/puzzle/2p_frame_1.bgbyte"
-	incbin "art/bg_mappings/boards/floor_crumble/puzzle/2p_frame_2.bgbyte"
-	incbin "art/bg_mappings/boards/floor_crumble/puzzle/2p_frame_3.bgbyte"
-	incbin "art/bg_mappings/boards/floor_crumble/puzzle/2p_frame_4.bgbyte"
-	incbin "art/bg_mappings/boards/floor_crumble/puzzle/2p_frame_5.bgbyte"
-	incbin "art/bg_mappings/boards/floor_crumble/puzzle/2p_frame_1.bgbyte"
-	incbin "art/bg_mappings/boards/floor_crumble/puzzle/2p_board_top.bgbyte"
+	incbin "build_cache/art/bg_mappings/boards/floor_crumble/puzzle/2p_frame_1.bgbyte"
+	incbin "build_cache/art/bg_mappings/boards/floor_crumble/puzzle/2p_frame_2.bgbyte"
+	incbin "build_cache/art/bg_mappings/boards/floor_crumble/puzzle/2p_frame_3.bgbyte"
+	incbin "build_cache/art/bg_mappings/boards/floor_crumble/puzzle/2p_frame_4.bgbyte"
+	incbin "build_cache/art/bg_mappings/boards/floor_crumble/puzzle/2p_frame_5.bgbyte"
+	incbin "build_cache/art/bg_mappings/boards/floor_crumble/puzzle/2p_frame_1.bgbyte"
+	incbin "build_cache/art/bg_mappings/boards/floor_crumble/puzzle/2p_board_top.bgbyte"
 
 portrait_default_base_bgmap:
 	dc.w	$0009
 	dc.w	$0006
 	dc.w	$C61E
-	incbin "art/bg_mappings/portrait/normal_base.bgbyte"
+	incbin "build_cache/art/bg_mappings/portrait/normal_base.bgbyte"
 portrait_defeated_base_bgmap:
 	dc.w	$0009
 	dc.w	$0006
 	dc.w	$C61E
-	incbin "art/bg_mappings/portrait/defeated_base.bgbyte"
+	incbin "build_cache/art/bg_mappings/portrait/defeated_base.bgbyte"
 loc_00015E46:
 	dc.l	tbl_portrait_skeleton_t_bgmap
 	dc.l	tbl_portrait_suketoudara_bgmap
@@ -20472,52 +20493,52 @@ tbl_portrait_mummy_bgmap:
 	dc.w	$0003
 	dc.w	$0001
 	dc.w	$C724
-	incbin	"art/bg_mappings/portrait/mummy/0.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/mummy/0.bgbyte"
 @portrait_mummy_fragment_1:
 	dc.w	$0003
 	dc.w	$0001
 	dc.w	$C724
-	incbin	"art/bg_mappings/portrait/mummy/1.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/mummy/1.bgbyte"
 @portrait_mummy_fragment_2:
 	dc.w	$0003
 	dc.w	$0001
 	dc.w	$C724
-	incbin	"art/bg_mappings/portrait/mummy/2.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/mummy/2.bgbyte"
 @portrait_mummy_fragment_3:
 	dc.w	$0003
 	dc.w	$0001
 	dc.w	$C724
-	incbin	"art/bg_mappings/portrait/mummy/3.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/mummy/3.bgbyte"
 @portrait_mummy_fragment_4:
 	dc.w	$0003
 	dc.w	$0001
 	dc.w	$C724
-	incbin	"art/bg_mappings/portrait/mummy/4.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/mummy/4.bgbyte"
 @portrait_mummy_fragment_5:
 	dc.w	$0003
 	dc.w	$0001
 	dc.w	$C724
-	incbin	"art/bg_mappings/portrait/mummy/5.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/mummy/5.bgbyte"
 @portrait_mummy_fragment_6:
 	dc.w	$0007
 	dc.w	$0002
 	dc.w	$C720
-	incbin	"art/bg_mappings/portrait/mummy/6.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/mummy/6.bgbyte"
 @portrait_mummy_fragment_7:
 	dc.w	$0007
 	dc.w	$0002
 	dc.w	$C720
-	incbin	"art/bg_mappings/portrait/mummy/7.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/mummy/7.bgbyte"
 @portrait_mummy_fragment_8:
 	dc.w	$0007
 	dc.w	$0002
 	dc.w	$C720
-	incbin	"art/bg_mappings/portrait/mummy/8.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/mummy/8.bgbyte"
 @portrait_mummy_fragment_9:
 	dc.w	$0009
 	dc.w	$0006
 	dc.w	$C61E
-	incbin	"art/bg_mappings/portrait/mummy/9.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/mummy/9.bgbyte"
 tbl_portrait_sukiyapotes_bgmap:
     dc.l    portrait_default_base_bgmap
     dc.l    portrait_defeated_base_bgmap
@@ -20537,62 +20558,62 @@ tbl_portrait_sukiyapotes_bgmap:
 	dc.w	$0004
 	dc.w	$0002
 	dc.w	$C6A2
-	incbin	"art/bg_mappings/portrait/sukiyapotes/0.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/sukiyapotes/0.bgbyte"
 @portrait_sukiyapotes_fragment_1:
 	dc.w	$0004
 	dc.w	$0002
 	dc.w	$C6A2
-	incbin	"art/bg_mappings/portrait/sukiyapotes/1.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/sukiyapotes/1.bgbyte"
 @portrait_sukiyapotes_fragment_2:
 	dc.w	$0007
 	dc.w	$0005
 	dc.w	$C6A0
-	incbin	"art/bg_mappings/portrait/sukiyapotes/2.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/sukiyapotes/2.bgbyte"
 @portrait_sukiyapotes_fragment_3:
 	dc.w	$0007
 	dc.w	$0005
 	dc.w	$C6A0
-	incbin	"art/bg_mappings/portrait/sukiyapotes/3.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/sukiyapotes/3.bgbyte"
 @portrait_sukiyapotes_fragment_4:
 	dc.w	$0007
 	dc.w	$0005
 	dc.w	$C6A0
-	incbin	"art/bg_mappings/portrait/sukiyapotes/4.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/sukiyapotes/4.bgbyte"
 @portrait_sukiyapotes_fragment_11:
 	dc.w	$0006
 	dc.w	$0004
 	dc.w	$C624
-	incbin	"art/bg_mappings/portrait/sukiyapotes/11.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/sukiyapotes/11.bgbyte"
 @portrait_sukiyapotes_fragment_5:
 	dc.w	$0001
 	dc.w	$0000
 	dc.w	$C826
-	incbin	"art/bg_mappings/portrait/sukiyapotes/5.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/sukiyapotes/5.bgbyte"
 @portrait_sukiyapotes_fragment_6:
 	dc.w	$0001
 	dc.w	$0000
 	dc.w	$C826
-	incbin	"art/bg_mappings/portrait/sukiyapotes/6.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/sukiyapotes/6.bgbyte"
 @portrait_sukiyapotes_fragment_7:
 	dc.w	$0001
 	dc.w	$0000
 	dc.w	$C826
-	incbin	"art/bg_mappings/portrait/sukiyapotes/7.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/sukiyapotes/7.bgbyte"
 @portrait_sukiyapotes_fragment_8:
 	dc.w	$0001
 	dc.w	$0000
 	dc.w	$C826
-	incbin	"art/bg_mappings/portrait/sukiyapotes/8.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/sukiyapotes/8.bgbyte"
 @portrait_sukiyapotes_fragment_9:
 	dc.w	$0001
 	dc.w	$0000
 	dc.w	$C826
-	incbin	"art/bg_mappings/portrait/sukiyapotes/9.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/sukiyapotes/9.bgbyte"
 @portrait_sukiyapotes_fragment_10:
 	dc.w	$0001
 	dc.w	$0000
 	dc.w	$C826
-	incbin	"art/bg_mappings/portrait/sukiyapotes/10.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/sukiyapotes/10.bgbyte"
 tbl_portrait_panotty_bgmap:
     dc.l    portrait_default_base_bgmap
     dc.l    portrait_defeated_base_bgmap
@@ -20613,67 +20634,67 @@ tbl_portrait_panotty_bgmap:
 	dc.w	$0004
 	dc.w	$0001
 	dc.w	$C822
-	incbin	"art/bg_mappings/portrait/panotty/0.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/panotty/0.bgbyte"
 @portrait_panotty_fragment_1:
 	dc.w	$0004
 	dc.w	$0001
 	dc.w	$C822
-	incbin	"art/bg_mappings/portrait/panotty/1.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/panotty/1.bgbyte"
 @portrait_panotty_fragment_2:
 	dc.w	$0005
 	dc.w	$0001
 	dc.w	$C822
-	incbin	"art/bg_mappings/portrait/panotty/2.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/panotty/2.bgbyte"
 @portrait_panotty_fragment_3:
 	dc.w	$0005
 	dc.w	$0001
 	dc.w	$C822
-	incbin	"art/bg_mappings/portrait/panotty/3.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/panotty/3.bgbyte"
 @portrait_panotty_fragment_4:
 	dc.w	$0005
 	dc.w	$0001
 	dc.w	$C822
-	incbin	"art/bg_mappings/portrait/panotty/4.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/panotty/4.bgbyte"
 @portrait_panotty_fragment_5:
 	dc.w	$0009
 	dc.w	$0005
 	dc.w	$C61E
-	incbin	"art/bg_mappings/portrait/panotty/5.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/panotty/5.bgbyte"
 @portrait_panotty_fragment_6:
 	dc.w	$0009
 	dc.w	$0005
 	dc.w	$C61E
-	incbin	"art/bg_mappings/portrait/panotty/6.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/panotty/6.bgbyte"
 @portrait_panotty_fragment_7:
 	dc.w	$0009
 	dc.w	$0005
 	dc.w	$C61E
-	incbin	"art/bg_mappings/portrait/panotty/7.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/panotty/7.bgbyte"
 @portrait_panotty_fragment_8:
 	dc.w	$0009
 	dc.w	$0005
 	dc.w	$C61E
-	incbin	"art/bg_mappings/portrait/panotty/8.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/panotty/8.bgbyte"
 @portrait_panotty_fragment_9:
 	dc.w	$0009
 	dc.w	$0005
 	dc.w	$C61E
-	incbin	"art/bg_mappings/portrait/panotty/9.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/panotty/9.bgbyte"
 @portrait_panotty_fragment_10:
 	dc.w	$0005
 	dc.w	$0002
 	dc.w	$C7A0
-	incbin	"art/bg_mappings/portrait/panotty/10.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/panotty/10.bgbyte"
 @portrait_panotty_fragment_11:
 	dc.w	$0005
 	dc.w	$0002
 	dc.w	$C7A0
-	incbin	"art/bg_mappings/portrait/panotty/11.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/panotty/11.bgbyte"
 @portrait_panotty_fragment_12:
 	dc.w	$0005
 	dc.w	$0002
 	dc.w	$C7A0
-	incbin	"art/bg_mappings/portrait/panotty/12.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/panotty/12.bgbyte"
 
 tbl_portrait_skeleton_t_bgmap:
     dc.l    portrait_default_base_bgmap
@@ -20694,62 +20715,62 @@ tbl_portrait_skeleton_t_bgmap:
 	dc.w	$0005
 	dc.w	$0001
 	dc.w	$C724
-	incbin	"art/bg_mappings/portrait/skeleton-t/0.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/skeleton-t/0.bgbyte"
 @portrait_skeleton_t_fragment_1:
 	dc.w	$0005
 	dc.w	$0001
 	dc.w	$C724
-	incbin	"art/bg_mappings/portrait/skeleton-t/1.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/skeleton-t/1.bgbyte"
 @portrait_skeleton_t_fragment_2:
 	dc.w	$0006
 	dc.w	$0003
 	dc.w	$C7A4
-	incbin	"art/bg_mappings/portrait/skeleton-t/2.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/skeleton-t/2.bgbyte"
 @portrait_skeleton_t_fragment_3:
 	dc.w	$0006
 	dc.w	$0003
 	dc.w	$C7A4
-	incbin	"art/bg_mappings/portrait/skeleton-t/3.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/skeleton-t/3.bgbyte"
 @portrait_skeleton_t_fragment_4:
 	dc.w	$0006
 	dc.w	$0003
 	dc.w	$C7A4
-	incbin	"art/bg_mappings/portrait/skeleton-t/4.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/skeleton-t/4.bgbyte"
 @portrait_skeleton_t_fragment_5:
 	dc.w	$0002
 	dc.w	$0001
 	dc.w	$C61E
-	incbin	"art/bg_mappings/portrait/skeleton-t/5.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/skeleton-t/5.bgbyte"
 @portrait_skeleton_t_fragment_6:
 	dc.w	$0002
 	dc.w	$0001
 	dc.w	$C61E
-	incbin	"art/bg_mappings/portrait/skeleton-t/6.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/skeleton-t/6.bgbyte"
 @portrait_skeleton_t_fragment_7:
 	dc.w	$0002
 	dc.w	$0001
 	dc.w	$C61E
-	incbin	"art/bg_mappings/portrait/skeleton-t/7.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/skeleton-t/7.bgbyte"
 @portrait_skeleton_t_fragment_8:
 	dc.w	$0002
 	dc.w	$0001
 	dc.w	$C61E
-	incbin	"art/bg_mappings/portrait/skeleton-t/8.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/skeleton-t/8.bgbyte"
 @portrait_skeleton_t_fragment_9:
 	dc.w	$0002
 	dc.w	$0001
 	dc.w	$C61E
-	incbin	"art/bg_mappings/portrait/skeleton-t/9.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/skeleton-t/9.bgbyte"
 @portrait_skeleton_t_fragment_10:
 	dc.w	$0002
 	dc.w	$0001
 	dc.w	$C61E
-	incbin	"art/bg_mappings/portrait/skeleton-t/10.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/skeleton-t/10.bgbyte"
 @portrait_skeleton_t_fragment_11:
 	dc.w	$0002
 	dc.w	$0001
 	dc.w	$C61E
-	incbin	"art/bg_mappings/portrait/skeleton-t/11.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/skeleton-t/11.bgbyte"
 
 tbl_portrait_suketoudara_bgmap:
     dc.l    portrait_default_base_bgmap
@@ -20767,47 +20788,47 @@ tbl_portrait_suketoudara_bgmap:
 	dc.w	$0004
 	dc.w	$0001
 	dc.w	$C7A0
-	incbin	"art/bg_mappings/portrait/suketoudara/0.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/suketoudara/0.bgbyte"
 @portrait_suketoudara_fragment_1:
 	dc.w	$0004
 	dc.w	$0001
 	dc.w	$C7A0
-	incbin	"art/bg_mappings/portrait/suketoudara/1.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/suketoudara/1.bgbyte"
 @portrait_suketoudara_fragment_2:
 	dc.w	$0004
 	dc.w	$0001
 	dc.w	$C7A0
-	incbin	"art/bg_mappings/portrait/suketoudara/2.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/suketoudara/2.bgbyte"
 @portrait_suketoudara_fragment_3:
 	dc.w	$0005
 	dc.w	$0002
 	dc.w	$C71E
-	incbin	"art/bg_mappings/portrait/suketoudara/3.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/suketoudara/3.bgbyte"
 @portrait_suketoudara_fragment_4:
 	dc.w	$0005
 	dc.w	$0002
 	dc.w	$C71E
-	incbin	"art/bg_mappings/portrait/suketoudara/4.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/suketoudara/4.bgbyte"
 @portrait_suketoudara_fragment_5:
 	dc.w	$0005
 	dc.w	$0002
 	dc.w	$C71E
-	incbin	"art/bg_mappings/portrait/suketoudara/5.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/suketoudara/5.bgbyte"
 @portrait_suketoudara_fragment_6:
 	dc.w	$0004
 	dc.w	$0001
 	dc.w	$C6A0
-	incbin	"art/bg_mappings/portrait/suketoudara/6.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/suketoudara/6.bgbyte"
 @portrait_suketoudara_fragment_7:
 	dc.w	$0005
 	dc.w	$0003
 	dc.w	$C7A0
-	incbin	"art/bg_mappings/portrait/suketoudara/7.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/suketoudara/7.bgbyte"
 @portrait_suketoudara_fragment_8:
 	dc.w	$0005
 	dc.w	$0003
 	dc.w	$C7A0
-	incbin	"art/bg_mappings/portrait/suketoudara/8.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/suketoudara/8.bgbyte"
 tbl_portrait_zombie_bgmap:
     dc.l    portrait_default_base_bgmap
     dc.l    portrait_defeated_base_bgmap
@@ -20821,32 +20842,32 @@ tbl_portrait_zombie_bgmap:
 	dc.w	$0003
 	dc.w	$0002
 	dc.w	$C7A6
-	incbin	"art/bg_mappings/portrait/zombie/0.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/zombie/0.bgbyte"
 @portrait_zombie_fragment_1:
 	dc.w	$0003
 	dc.w	$0002
 	dc.w	$C7A6
-	incbin	"art/bg_mappings/portrait/zombie/1.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/zombie/1.bgbyte"
 @portrait_zombie_fragment_2:
 	dc.w	$0003
 	dc.w	$0002
 	dc.w	$C7A6
-	incbin	"art/bg_mappings/portrait/zombie/2.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/zombie/2.bgbyte"
 @portrait_zombie_fragment_3:
 	dc.w	$0006
 	dc.w	$0006
 	dc.w	$C624
-	incbin	"art/bg_mappings/portrait/zombie/3.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/zombie/3.bgbyte"
 @portrait_zombie_fragment_4:
 	dc.w	$0002
 	dc.w	$0002
 	dc.w	$C7A6
-	incbin	"art/bg_mappings/portrait/zombie/4.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/zombie/4.bgbyte"
 @portrait_zombie_fragment_5:
 	dc.w	$0002
 	dc.w	$0002
 	dc.w	$C7A6
-	incbin	"art/bg_mappings/portrait/zombie/5.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/zombie/5.bgbyte"
 
 tbl_portrait_draco_bgmap:
     dc.l    portrait_default_base_bgmap
@@ -20870,77 +20891,77 @@ tbl_portrait_draco_bgmap:
 	dc.w	$0004
 	dc.w	$0002
 	dc.w	$C6A2
-	incbin	"art/bg_mappings/portrait/draco/0.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/draco/0.bgbyte"
 @portrait_draco_fragment_1:
 	dc.w	$0004
 	dc.w	$0002
 	dc.w	$C6A2
-	incbin	"art/bg_mappings/portrait/draco/1.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/draco/1.bgbyte"
 @portrait_draco_fragment_2:
 	dc.w	$0004
 	dc.w	$0002
 	dc.w	$C6A2
-	incbin	"art/bg_mappings/portrait/draco/2.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/draco/2.bgbyte"
 @portrait_draco_fragment_3:
 	dc.w	$0001
 	dc.w	$0001
 	dc.w	$C824
-	incbin	"art/bg_mappings/portrait/draco/3.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/draco/3.bgbyte"
 @portrait_draco_fragment_4:
 	dc.w	$0001
 	dc.w	$0001
 	dc.w	$C824
-	incbin	"art/bg_mappings/portrait/draco/4.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/draco/4.bgbyte"
 @portrait_draco_fragment_5:
 	dc.w	$0001
 	dc.w	$0001
 	dc.w	$C824
-	incbin	"art/bg_mappings/portrait/draco/5.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/draco/5.bgbyte"
 @portrait_draco_fragment_6:
 	dc.w	$0001
 	dc.w	$0001
 	dc.w	$C824
-	incbin	"art/bg_mappings/portrait/draco/6.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/draco/6.bgbyte"
 @portrait_draco_fragment_7:
 	dc.w	$0001
 	dc.w	$0001
 	dc.w	$C824
-	incbin	"art/bg_mappings/portrait/draco/7.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/draco/7.bgbyte"
 @portrait_draco_fragment_8:
 	dc.w	$0001
 	dc.w	$0001
 	dc.w	$C824
-	incbin	"art/bg_mappings/portrait/draco/8.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/draco/8.bgbyte"
 @portrait_draco_fragment_9:
 	dc.w	$0004
 	dc.w	$0002
 	dc.w	$C6A2
-	incbin	"art/bg_mappings/portrait/draco/9.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/draco/9.bgbyte"
 @portrait_draco_fragment_10:
 	dc.w	$0004
 	dc.w	$0002
 	dc.w	$C6A2
-	incbin	"art/bg_mappings/portrait/draco/10.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/draco/10.bgbyte"
 @portrait_draco_fragment_11:
 	dc.w	$0004
 	dc.w	$0002
 	dc.w	$C6A2
-	incbin	"art/bg_mappings/portrait/draco/11.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/draco/11.bgbyte"
 @portrait_draco_fragment_12:
 	dc.w	$0001
 	dc.w	$0001
 	dc.w	$C824
-	incbin	"art/bg_mappings/portrait/draco/12.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/draco/12.bgbyte"
 @portrait_draco_fragment_13:
 	dc.w	$0001
 	dc.w	$0001
 	dc.w	$C824
-	incbin	"art/bg_mappings/portrait/draco/13.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/draco/13.bgbyte"
 @portrait_draco_fragment_14:
 	dc.w	$0001
 	dc.w	$0001
 	dc.w	$C824
-	incbin	"art/bg_mappings/portrait/draco/14.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/draco/14.bgbyte"
 tbl_portrait_nasu_bgmap:
     dc.l    portrait_default_base_bgmap
     dc.l    portrait_defeated_base_bgmap
@@ -20956,42 +20977,42 @@ tbl_portrait_nasu_bgmap:
 	dc.w	$0008
 	dc.w	$0005
 	dc.w	$C6A0
-	incbin	"art/bg_mappings/portrait/nasu/0.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/nasu/0.bgbyte"
 @portrait_nasu_fragment_1:
 	dc.w	$0008
 	dc.w	$0005
 	dc.w	$C6A0
-	incbin	"art/bg_mappings/portrait/nasu/1.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/nasu/1.bgbyte"
 @portrait_nasu_fragment_2:
 	dc.w	$0005
 	dc.w	$0003
 	dc.w	$C6A2
-	incbin	"art/bg_mappings/portrait/nasu/2.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/nasu/2.bgbyte"
 @portrait_nasu_fragment_3:
 	dc.w	$0005
 	dc.w	$0003
 	dc.w	$C6A2
-	incbin	"art/bg_mappings/portrait/nasu/3.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/nasu/3.bgbyte"
 @portrait_nasu_fragment_5:
 	dc.w	$0003
 	dc.w	$0003
 	dc.w	$C724
-	incbin	"art/bg_mappings/portrait/nasu/5.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/nasu/5.bgbyte"
 @portrait_nasu_fragment_6:
 	dc.w	$0003
 	dc.w	$0003
 	dc.w	$C724
-	incbin	"art/bg_mappings/portrait/nasu/6.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/nasu/6.bgbyte"
 @portrait_nasu_fragment_7:
 	dc.w	$0003
 	dc.w	$0003
 	dc.w	$C724
-	incbin	"art/bg_mappings/portrait/nasu/7.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/nasu/7.bgbyte"
 @portrait_nasu_fragment_4:
 	dc.w	$0009
 	dc.w	$0006
 	dc.w	$C61E
-	incbin	"art/bg_mappings/portrait/nasu/4.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/nasu/4.bgbyte"
 
 tbl_portrait_witch_bgmap:
     dc.l    portrait_default_base_bgmap
@@ -21015,77 +21036,77 @@ tbl_portrait_witch_bgmap:
 	dc.w	$0005
 	dc.w	$0002
 	dc.w	$C6A2
-	incbin	"art/bg_mappings/portrait/witch/0.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/witch/0.bgbyte"
 @portrait_witch_fragment_1:
 	dc.w	$0005
 	dc.w	$0002
 	dc.w	$C6A2
-	incbin	"art/bg_mappings/portrait/witch/1.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/witch/1.bgbyte"
 @portrait_witch_fragment_2:
 	dc.w	$0005
 	dc.w	$0002
 	dc.w	$C6A2
-	incbin	"art/bg_mappings/portrait/witch/2.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/witch/2.bgbyte"
 @portrait_witch_fragment_3:
 	dc.w	$0001
 	dc.w	$0000
 	dc.w	$C826
-	incbin	"art/bg_mappings/portrait/witch/3.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/witch/3.bgbyte"
 @portrait_witch_fragment_4:
 	dc.w	$0001
 	dc.w	$0000
 	dc.w	$C826
-	incbin	"art/bg_mappings/portrait/witch/4.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/witch/4.bgbyte"
 @portrait_witch_fragment_5:
 	dc.w	$0001
 	dc.w	$0000
 	dc.w	$C826
-	incbin	"art/bg_mappings/portrait/witch/5.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/witch/5.bgbyte"
 @portrait_witch_fragment_6:
 	dc.w	$0005
 	dc.w	$0001
 	dc.w	$C722
-	incbin	"art/bg_mappings/portrait/witch/6.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/witch/6.bgbyte"
 @portrait_witch_fragment_7:
 	dc.w	$0005
 	dc.w	$0001
 	dc.w	$C722
-	incbin	"art/bg_mappings/portrait/witch/7.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/witch/7.bgbyte"
 @portrait_witch_fragment_8:
 	dc.w	$0005
 	dc.w	$0001
 	dc.w	$C722
-	incbin	"art/bg_mappings/portrait/witch/8.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/witch/8.bgbyte"
 @portrait_witch_fragment_9:
 	dc.w	$0001
 	dc.w	$0000
 	dc.w	$C826
-	incbin	"art/bg_mappings/portrait/witch/9.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/witch/9.bgbyte"
 @portrait_witch_fragment_10:
 	dc.w	$0001
 	dc.w	$0000
 	dc.w	$C826
-	incbin	"art/bg_mappings/portrait/witch/10.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/witch/10.bgbyte"
 @portrait_witch_fragment_11:
 	dc.w	$0001
 	dc.w	$0000
 	dc.w	$C826
-	incbin	"art/bg_mappings/portrait/witch/11.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/witch/11.bgbyte"
 @portrait_witch_fragment_12:
 	dc.w	$0001
 	dc.w	$0000
 	dc.w	$C826
-	incbin	"art/bg_mappings/portrait/witch/12.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/witch/12.bgbyte"
 @portrait_witch_fragment_13:
 	dc.w	$0001
 	dc.w	$0000
 	dc.w	$C826
-	incbin	"art/bg_mappings/portrait/witch/13.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/witch/13.bgbyte"
 @portrait_witch_fragment_14:
 	dc.w	$0001
 	dc.w	$0000
 	dc.w	$C826
-	incbin	"art/bg_mappings/portrait/witch/14.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/witch/14.bgbyte"
 
 tbl_portrait_sasoriman_bgmap:
     dc.l    portrait_default_base_bgmap
@@ -21100,32 +21121,32 @@ tbl_portrait_sasoriman_bgmap:
 	dc.w	$0005
 	dc.w	$0002
 	dc.w	$C7A0
-	incbin	"art/bg_mappings/portrait/sasoriman/0.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/sasoriman/0.bgbyte"
 @portrait_sasoriman_fragment_1:
 	dc.w	$0005
 	dc.w	$0002
 	dc.w	$C7A0
-	incbin	"art/bg_mappings/portrait/sasoriman/1.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/sasoriman/1.bgbyte"
 @portrait_sasoriman_fragment_2:
 	dc.w	$0005
 	dc.w	$0002
 	dc.w	$C7A0
-	incbin	"art/bg_mappings/portrait/sasoriman/2.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/sasoriman/2.bgbyte"
 @portrait_sasoriman_fragment_3:
 	dc.w	$0006
 	dc.w	$0003
 	dc.w	$C7A0
-	incbin	"art/bg_mappings/portrait/sasoriman/3.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/sasoriman/3.bgbyte"
 @portrait_sasoriman_fragment_4:
 	dc.w	$0005
 	dc.w	$0002
 	dc.w	$C7A0
-	incbin	"art/bg_mappings/portrait/sasoriman/4.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/sasoriman/4.bgbyte"
 @portrait_sasoriman_fragment_5:
 	dc.w	$0005
 	dc.w	$0002
 	dc.w	$C7A0
-	incbin	"art/bg_mappings/portrait/sasoriman/5.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/sasoriman/5.bgbyte"
 
 tbl_portrait_harpy_bgmap:
     dc.l    portrait_default_base_bgmap
@@ -21146,62 +21167,62 @@ tbl_portrait_harpy_bgmap:
 	dc.w	$0005
 	dc.w	$0001
 	dc.w	$C724
-	incbin	"art/bg_mappings/portrait/harpy/0.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/harpy/0.bgbyte"
 @portrait_harpy_fragment_1:
 	dc.w	$0005
 	dc.w	$0001
 	dc.w	$C724
-	incbin	"art/bg_mappings/portrait/harpy/1.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/harpy/1.bgbyte"
 @portrait_harpy_fragment_2:
 	dc.w	$0005
 	dc.w	$0001
 	dc.w	$C724
-	incbin	"art/bg_mappings/portrait/harpy/2.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/harpy/2.bgbyte"
 @portrait_harpy_fragment_3:
 	dc.w	$0002
 	dc.w	$0001
 	dc.w	$C826
-	incbin	"art/bg_mappings/portrait/harpy/3.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/harpy/3.bgbyte"
 @portrait_harpy_fragment_4:
 	dc.w	$0002
 	dc.w	$0001
 	dc.w	$C826
-	incbin	"art/bg_mappings/portrait/harpy/4.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/harpy/4.bgbyte"
 @portrait_harpy_fragment_5:
 	dc.w	$0002
 	dc.w	$0001
 	dc.w	$C826
-	incbin	"art/bg_mappings/portrait/harpy/5.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/harpy/5.bgbyte"
 @portrait_harpy_fragment_6:
 	dc.w	$0002
 	dc.w	$0001
 	dc.w	$C826
-	incbin	"art/bg_mappings/portrait/harpy/6.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/harpy/6.bgbyte"
 @portrait_harpy_fragment_7:
 	dc.w	$0002
 	dc.w	$0001
 	dc.w	$C826
-	incbin	"art/bg_mappings/portrait/harpy/7.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/harpy/7.bgbyte"
 @portrait_harpy_fragment_8:
 	dc.w	$0002
 	dc.w	$0001
 	dc.w	$C826
-	incbin	"art/bg_mappings/portrait/harpy/8.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/harpy/8.bgbyte"
 @portrait_harpy_fragment_9:
 	dc.w	$0005
 	dc.w	$0001
 	dc.w	$C724
-	incbin	"art/bg_mappings/portrait/harpy/9.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/harpy/9.bgbyte"
 @portrait_harpy_fragment_10:
 	dc.w	$0005
 	dc.w	$0001
 	dc.w	$C724
-	incbin	"art/bg_mappings/portrait/harpy/10.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/harpy/10.bgbyte"
 @portrait_harpy_fragment_11:
 	dc.w	$0005
 	dc.w	$0001
 	dc.w	$C724
-	incbin	"art/bg_mappings/portrait/harpy/11.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/harpy/11.bgbyte"
 
 tbl_portrait_zoh_bgmap:
     dc.l    portrait_default_base_bgmap
@@ -21219,47 +21240,47 @@ tbl_portrait_zoh_bgmap:
 	dc.w	$0005
 	dc.w	$0003
 	dc.w	$C6A2
-	incbin	"art/bg_mappings/portrait/zoh/0.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/zoh/0.bgbyte"
 @portrait_zoh_fragment_1:
 	dc.w	$0005
 	dc.w	$0003
 	dc.w	$C6A2
-	incbin	"art/bg_mappings/portrait/zoh/1.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/zoh/1.bgbyte"
 @portrait_zoh_fragment_2:
 	dc.w	$0005
 	dc.w	$0003
 	dc.w	$C6A2
-	incbin	"art/bg_mappings/portrait/zoh/2.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/zoh/2.bgbyte"
 @portrait_zoh_fragment_3:
 	dc.w	$0006
 	dc.w	$0004
 	dc.w	$C71E
-	incbin	"art/bg_mappings/portrait/zoh/3.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/zoh/3.bgbyte"
 @portrait_zoh_fragment_4:
 	dc.w	$0006
 	dc.w	$0004
 	dc.w	$C71E
-	incbin	"art/bg_mappings/portrait/zoh/4.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/zoh/4.bgbyte"
 @portrait_zoh_fragment_5:
 	dc.w	$0006
 	dc.w	$0004
 	dc.w	$C71E
-	incbin	"art/bg_mappings/portrait/zoh/5.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/zoh/5.bgbyte"
 @portrait_zoh_fragment_6:
 	dc.w	$0007
 	dc.w	$0005
 	dc.w	$C69E
-	incbin	"art/bg_mappings/portrait/zoh/6.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/zoh/6.bgbyte"
 @portrait_zoh_fragment_7:
 	dc.w	$0007
 	dc.w	$0005
 	dc.w	$C69E
-	incbin	"art/bg_mappings/portrait/zoh/7.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/zoh/7.bgbyte"
 @portrait_zoh_fragment_8:
 	dc.w	$0007
 	dc.w	$0005
 	dc.w	$C69E
-	incbin	"art/bg_mappings/portrait/zoh/8.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/zoh/8.bgbyte"
 
 tbl_portrait_schezo_bgmap:
     dc.l    portrait_default_base_bgmap
@@ -21287,97 +21308,97 @@ tbl_portrait_schezo_bgmap:
 	dc.w	$0004
 	dc.w	$0002
 	dc.w	$C6A2
-	incbin	"art/bg_mappings/portrait/schezo/0.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/schezo/0.bgbyte"
 @portrait_schezo_fragment_1:
 	dc.w	$0004
 	dc.w	$0002
 	dc.w	$C6A2
-	incbin	"art/bg_mappings/portrait/schezo/1.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/schezo/1.bgbyte"
 @portrait_schezo_fragment_2:
 	dc.w	$0004
 	dc.w	$0002
 	dc.w	$C6A2
-	incbin	"art/bg_mappings/portrait/schezo/2.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/schezo/2.bgbyte"
 @portrait_schezo_fragment_3:
 	dc.w	$0004
 	dc.w	$0002
 	dc.w	$C6A2
-	incbin	"art/bg_mappings/portrait/schezo/3.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/schezo/3.bgbyte"
 @portrait_schezo_fragment_4:
 	dc.w	$0004
 	dc.w	$0002
 	dc.w	$C6A2
-	incbin	"art/bg_mappings/portrait/schezo/4.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/schezo/4.bgbyte"
 @portrait_schezo_fragment_5:
 	dc.w	$0004
 	dc.w	$0002
 	dc.w	$C6A2
-	incbin	"art/bg_mappings/portrait/schezo/5.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/schezo/5.bgbyte"
 @portrait_schezo_fragment_6:
 	dc.w	$0004
 	dc.w	$0002
 	dc.w	$C6A2
-	incbin	"art/bg_mappings/portrait/schezo/6.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/schezo/6.bgbyte"
 @portrait_schezo_fragment_7:
 	dc.w	$0004
 	dc.w	$0002
 	dc.w	$C6A2
-	incbin	"art/bg_mappings/portrait/schezo/7.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/schezo/7.bgbyte"
 @portrait_schezo_fragment_8:
 	dc.w	$0004
 	dc.w	$0002
 	dc.w	$C6A2
-	incbin	"art/bg_mappings/portrait/schezo/8.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/schezo/8.bgbyte"
 @portrait_schezo_fragment_9:
 	dc.w	$0001
 	dc.w	$0001
 	dc.w	$C7A8
-	incbin	"art/bg_mappings/portrait/schezo/9.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/schezo/9.bgbyte"
 @portrait_schezo_fragment_10:
 	dc.w	$0001
 	dc.w	$0001
 	dc.w	$C7A8
-	incbin	"art/bg_mappings/portrait/schezo/10.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/schezo/10.bgbyte"
 @portrait_schezo_fragment_11:
 	dc.w	$0001
 	dc.w	$0001
 	dc.w	$C7A8
-	incbin	"art/bg_mappings/portrait/schezo/11.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/schezo/11.bgbyte"
 @portrait_schezo_fragment_12:
 	dc.w	$0001
 	dc.w	$0001
 	dc.w	$C7A8
-	incbin	"art/bg_mappings/portrait/schezo/12.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/schezo/12.bgbyte"
 @portrait_schezo_fragment_13:
 	dc.w	$0001
 	dc.w	$0001
 	dc.w	$C7A8
-	incbin	"art/bg_mappings/portrait/schezo/13.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/schezo/13.bgbyte"
 @portrait_schezo_fragment_14:
 	dc.w	$0001
 	dc.w	$0001
 	dc.w	$C7A8
-	incbin	"art/bg_mappings/portrait/schezo/14.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/schezo/14.bgbyte"
 @portrait_schezo_fragment_15:
 	dc.w	$0001
 	dc.w	$0001
 	dc.w	$C7A8
-	incbin	"art/bg_mappings/portrait/schezo/15.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/schezo/15.bgbyte"
 @portrait_schezo_fragment_16:
 	dc.w	$0002
 	dc.w	$0000
 	dc.w	$C7A6
-	incbin	"art/bg_mappings/portrait/schezo/16.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/schezo/16.bgbyte"
 @portrait_schezo_fragment_17:
 	dc.w	$0002
 	dc.w	$0000
 	dc.w	$C7A6
-	incbin	"art/bg_mappings/portrait/schezo/17.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/schezo/17.bgbyte"
 @portrait_schezo_fragment_18:
 	dc.w	$0002
 	dc.w	$0000
 	dc.w	$C7A6
-	incbin	"art/bg_mappings/portrait/schezo/18.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/schezo/18.bgbyte"
 
 tbl_portrait_minotauros_bgmap:
     dc.l    portrait_default_base_bgmap
@@ -21394,42 +21415,42 @@ tbl_portrait_minotauros_bgmap:
 	dc.w	$0001
 	dc.w	$0002
 	dc.w	$C6AC
-	incbin	"art/bg_mappings/portrait/minotauros/0.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/minotauros/0.bgbyte"
 @portrait_minotauros_fragment_1:
 	dc.w	$0001
 	dc.w	$0002
 	dc.w	$C6AC
-	incbin	"art/bg_mappings/portrait/minotauros/1.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/minotauros/1.bgbyte"
 @portrait_minotauros_fragment_2:
 	dc.w	$0001
 	dc.w	$0002
 	dc.w	$C6AC
-	incbin	"art/bg_mappings/portrait/minotauros/2.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/minotauros/2.bgbyte"
 @portrait_minotauros_fragment_3:
 	dc.w	$0001
 	dc.w	$0002
 	dc.w	$C6AC
-	incbin	"art/bg_mappings/portrait/minotauros/3.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/minotauros/3.bgbyte"
 @portrait_minotauros_fragment_4:
 	dc.w	$0004
 	dc.w	$0003
 	dc.w	$C7A8
-	incbin	"art/bg_mappings/portrait/minotauros/4.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/minotauros/4.bgbyte"
 @portrait_minotauros_fragment_5:
 	dc.w	$0008
 	dc.w	$0005
 	dc.w	$C620
-	incbin	"art/bg_mappings/portrait/minotauros/5.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/minotauros/5.bgbyte"
 @portrait_minotauros_fragment_6:
 	dc.w	$0003
 	dc.w	$0003
 	dc.w	$C72A
-	incbin	"art/bg_mappings/portrait/minotauros/6.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/minotauros/6.bgbyte"
 @portrait_minotauros_fragment_7:
 	dc.w	$0003
 	dc.w	$0003
 	dc.w	$C72A
-	incbin	"art/bg_mappings/portrait/minotauros/7.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/minotauros/7.bgbyte"
 
 tbl_portrait_rulue_bgmap:
     dc.l    portrait_default_base_bgmap
@@ -21453,77 +21474,77 @@ tbl_portrait_rulue_bgmap:
 	dc.w	$0005
 	dc.w	$0002
 	dc.w	$C6A2
-	incbin	"art/bg_mappings/portrait/rulue/0.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/rulue/0.bgbyte"
 @portrait_rulue_fragment_1:
 	dc.w	$0005
 	dc.w	$0002
 	dc.w	$C6A2
-	incbin	"art/bg_mappings/portrait/rulue/1.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/rulue/1.bgbyte"
 @portrait_rulue_fragment_2:
 	dc.w	$0005
 	dc.w	$0002
 	dc.w	$C6A2
-	incbin	"art/bg_mappings/portrait/rulue/2.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/rulue/2.bgbyte"
 @portrait_rulue_fragment_3:
 	dc.w	$0005
 	dc.w	$0002
 	dc.w	$C6A2
-	incbin	"art/bg_mappings/portrait/rulue/3.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/rulue/3.bgbyte"
 @portrait_rulue_fragment_4:
 	dc.w	$0005
 	dc.w	$0002
 	dc.w	$C6A2
-	incbin	"art/bg_mappings/portrait/rulue/4.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/rulue/4.bgbyte"
 @portrait_rulue_fragment_5:
 	dc.w	$0005
 	dc.w	$0002
 	dc.w	$C6A2
-	incbin	"art/bg_mappings/portrait/rulue/5.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/rulue/5.bgbyte"
 @portrait_rulue_fragment_6:
 	dc.w	$0001
 	dc.w	$0001
 	dc.w	$C7A4
-	incbin	"art/bg_mappings/portrait/rulue/6.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/rulue/6.bgbyte"
 @portrait_rulue_fragment_7:
 	dc.w	$0001
 	dc.w	$0001
 	dc.w	$C7A4
-	incbin	"art/bg_mappings/portrait/rulue/7.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/rulue/7.bgbyte"
 @portrait_rulue_fragment_8:
 	dc.w	$0001
 	dc.w	$0001
 	dc.w	$C7A4
-	incbin	"art/bg_mappings/portrait/rulue/8.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/rulue/8.bgbyte"
 @portrait_rulue_fragment_9:
 	dc.w	$0001
 	dc.w	$0001
 	dc.w	$C7A4
-	incbin	"art/bg_mappings/portrait/rulue/9.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/rulue/9.bgbyte"
 @portrait_rulue_fragment_10:
 	dc.w	$0001
 	dc.w	$0001
 	dc.w	$C7A4
-	incbin	"art/bg_mappings/portrait/rulue/10.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/rulue/10.bgbyte"
 @portrait_rulue_fragment_11:
 	dc.w	$0001
 	dc.w	$0001
 	dc.w	$C7A4
-	incbin	"art/bg_mappings/portrait/rulue/11.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/rulue/11.bgbyte"
 @portrait_rulue_fragment_12:
 	dc.w	$0002
 	dc.w	$0001
 	dc.w	$C7A4
-	incbin	"art/bg_mappings/portrait/rulue/12.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/rulue/12.bgbyte"
 @portrait_rulue_fragment_13:
 	dc.w	$0002
 	dc.w	$0001
 	dc.w	$C7A4
-	incbin	"art/bg_mappings/portrait/rulue/13.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/rulue/13.bgbyte"
 @portrait_rulue_fragment_14:
 	dc.w	$0002
 	dc.w	$0001
 	dc.w	$C7A4
-	incbin	"art/bg_mappings/portrait/rulue/14.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/rulue/14.bgbyte"
 
 tbl_portrait_satan_bgmap:
     dc.l    portrait_default_base_bgmap
@@ -21547,77 +21568,77 @@ tbl_portrait_satan_bgmap:
 	dc.w	$0005
 	dc.w	$0001
 	dc.w	$C722
-	incbin	"art/bg_mappings/portrait/satan/0.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/satan/0.bgbyte"
 @portrait_satan_fragment_1:
 	dc.w	$0005
 	dc.w	$0001
 	dc.w	$C722
-	incbin	"art/bg_mappings/portrait/satan/1.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/satan/1.bgbyte"
 @portrait_satan_fragment_2:
 	dc.w	$0005
 	dc.w	$0001
 	dc.w	$C722
-	incbin	"art/bg_mappings/portrait/satan/2.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/satan/2.bgbyte"
 @portrait_satan_fragment_3:
 	dc.w	$0002
 	dc.w	$0001
 	dc.w	$C824
-	incbin	"art/bg_mappings/portrait/satan/3.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/satan/3.bgbyte"
 @portrait_satan_fragment_4:
 	dc.w	$0002
 	dc.w	$0001
 	dc.w	$C824
-	incbin	"art/bg_mappings/portrait/satan/4.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/satan/4.bgbyte"
 @portrait_satan_fragment_5:
 	dc.w	$0002
 	dc.w	$0001
 	dc.w	$C824
-	incbin	"art/bg_mappings/portrait/satan/5.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/satan/5.bgbyte"
 @portrait_satan_fragment_6:
 	dc.w	$0002
 	dc.w	$0001
 	dc.w	$C824
-	incbin	"art/bg_mappings/portrait/satan/6.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/satan/6.bgbyte"
 @portrait_satan_fragment_7:
 	dc.w	$0002
 	dc.w	$0001
 	dc.w	$C824
-	incbin	"art/bg_mappings/portrait/satan/7.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/satan/7.bgbyte"
 @portrait_satan_fragment_8:
 	dc.w	$0002
 	dc.w	$0001
 	dc.w	$C824
-	incbin	"art/bg_mappings/portrait/satan/8.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/satan/8.bgbyte"
 @portrait_satan_fragment_9:
 	dc.w	$0002
 	dc.w	$0001
 	dc.w	$C824
-	incbin	"art/bg_mappings/portrait/satan/9.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/satan/9.bgbyte"
 @portrait_satan_fragment_10:
 	dc.w	$0002
 	dc.w	$0001
 	dc.w	$C824
-	incbin	"art/bg_mappings/portrait/satan/10.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/satan/10.bgbyte"
 @portrait_satan_fragment_11:
 	dc.w	$0002
 	dc.w	$0001
 	dc.w	$C824
-	incbin	"art/bg_mappings/portrait/satan/11.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/satan/11.bgbyte"
 @portrait_satan_fragment_12:
 	dc.w	$0004
 	dc.w	$0001
 	dc.w	$C7A4
-	incbin	"art/bg_mappings/portrait/satan/12.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/satan/12.bgbyte"
 @portrait_satan_fragment_13:
 	dc.w	$0004
 	dc.w	$0001
 	dc.w	$C7A4
-	incbin	"art/bg_mappings/portrait/satan/13.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/satan/13.bgbyte"
 @portrait_satan_fragment_14:
 	dc.w	$0004
 	dc.w	$0001
 	dc.w	$C7A4
-	incbin	"art/bg_mappings/portrait/satan/14.bgbyte"
+	incbin	"build_cache/art/bg_mappings/portrait/satan/14.bgbyte"
 
 tbl_bgMappings:
 	dc.l	bgdata_cutsceneGrass
@@ -22301,9 +22322,9 @@ bgdata_cutRuins_unk1:
 bgdata_cutRuins_unk2:
 	bgmac_ByteIndex bgmap_cutRuinsUnk2, $4, $8, $D59C, $22
 bgmap_cutRuinsUnk1:
-    incbin "art/bg_mappings/cutscene/ruins/unknown1.bgbyte"
+    incbin "build_cache/art/bg_mappings/cutscene/ruins/unknown1.bgbyte"
 bgmap_cutRuinsUnk2:
-    incbin "art/bg_mappings/cutscene/ruins/unknown2.bgbyte"
+    incbin "build_cache/art/bg_mappings/cutscene/ruins/unknown2.bgbyte"
 	
 	
 bgdata_cutsceneHell:
@@ -22331,181 +22352,181 @@ bgdata_cutsceneHell:
 	bgmac_Clear $40, $06, $FD00, $22AE
 
 bgmap_batGrassTopLeft:
-    incbin "art/bg_mappings/boards/grass/top_left.bgbyte"
+    incbin "build_cache/art/bg_mappings/boards/grass/top_left.bgbyte"
 bgmap_batGrassTopRight:
-    incbin "art/bg_mappings/boards/grass/top_right.bgbyte"
+    incbin "build_cache/art/bg_mappings/boards/grass/top_right.bgbyte"
 bgmap_batGrassBottomLeft:
-    incbin "art/bg_mappings/boards/grass/bottom_left.bgbyte"
+    incbin "build_cache/art/bg_mappings/boards/grass/bottom_left.bgbyte"
 bgmap_batGrassBottomRight:
-    incbin "art/bg_mappings/boards/grass/bottom_right.bgbyte"
+    incbin "build_cache/art/bg_mappings/boards/grass/bottom_right.bgbyte"
 bgmap_batBakGrassTopLeft:
-    incbin "art/bg_mappings/boards/grass/backdrop_top_left.bgbyte"
+    incbin "build_cache/art/bg_mappings/boards/grass/backdrop_top_left.bgbyte"
 bgmap_batBakGrassTopRight:
-    incbin "art/bg_mappings/boards/grass/backdrop_top_right.bgbyte"
+    incbin "build_cache/art/bg_mappings/boards/grass/backdrop_top_right.bgbyte"
 bgmap_batBakGrassBottomLeft:
-    incbin "art/bg_mappings/boards/grass/backdrop_bottom_left.bgbyte"
+    incbin "build_cache/art/bg_mappings/boards/grass/backdrop_bottom_left.bgbyte"
 bgmap_batBakGrassBottomRight:
-    incbin "art/bg_mappings/boards/grass/backdrop_bottom_right.bgbyte"
+    incbin "build_cache/art/bg_mappings/boards/grass/backdrop_bottom_right.bgbyte"
 bgmap_cutGrassTreesTopLeft:
-    incbin "art/bg_mappings/cutscene/grass/trees_top_left.bgbyte"
+    incbin "build_cache/art/bg_mappings/cutscene/grass/trees_top_left.bgbyte"
 bgmap_cutGrassTreesTopRight:
-    incbin "art/bg_mappings/cutscene/grass/trees_top_right.bgbyte"
+    incbin "build_cache/art/bg_mappings/cutscene/grass/trees_top_right.bgbyte"
 bgmap_cutGrassTreesBottomLeft:
-    incbin "art/bg_mappings/cutscene/grass/trees_bottom_left.bgbyte"
+    incbin "build_cache/art/bg_mappings/cutscene/grass/trees_bottom_left.bgbyte"
 bgmap_cutGrassTreesBottomRight:
-    incbin "art/bg_mappings/cutscene/grass/trees_bottom_right.bgbyte"
+    incbin "build_cache/art/bg_mappings/cutscene/grass/trees_bottom_right.bgbyte"
 bgmap_cutGrassFarLeft:
-    incbin "art/bg_mappings/cutscene/grass/grass_far_left.bgword"
+    incbin "build_cache/art/bg_mappings/cutscene/grass/grass_far_left.bgword"
 bgmap_cutGrassFarRight:
-    incbin "art/bg_mappings/cutscene/grass/grass_far_right.bgword"
+    incbin "build_cache/art/bg_mappings/cutscene/grass/grass_far_right.bgword"
 bgmap_cutGrassLeft:
-    incbin "art/bg_mappings/cutscene/grass/grass_left.bgbyte"
+    incbin "build_cache/art/bg_mappings/cutscene/grass/grass_left.bgbyte"
 bgmap_cutGrassRight:
-    incbin "art/bg_mappings/cutscene/grass/grass_right.bgbyte"
+    incbin "build_cache/art/bg_mappings/cutscene/grass/grass_right.bgbyte"
 bgmap_cutGrassCloud1:
-    incbin "art/bg_mappings/cutscene/grass/cloud1.bgbyte"
+    incbin "build_cache/art/bg_mappings/cutscene/grass/cloud1.bgbyte"
 bgmap_cutGrassCloud2:
-    incbin "art/bg_mappings/cutscene/grass/cloud2.bgbyte"
+    incbin "build_cache/art/bg_mappings/cutscene/grass/cloud2.bgbyte"
 bgmap_cutGrassCloud3:
-    incbin "art/bg_mappings/cutscene/grass/cloud3.bgbyte"
+    incbin "build_cache/art/bg_mappings/cutscene/grass/cloud3.bgbyte"
 bgmap_cutRuinsGroundRight:
-    incbin "art/bg_mappings/cutscene/ruins/ground_right.bgbyte"
+    incbin "build_cache/art/bg_mappings/cutscene/ruins/ground_right.bgbyte"
 bgmap_cutRuinsGroundLeft:
-    incbin "art/bg_mappings/cutscene/ruins/ground_left.bgbyte"
+    incbin "build_cache/art/bg_mappings/cutscene/ruins/ground_left.bgbyte"
 bgmap_cutRuinsSkyRight:
-    incbin "art/bg_mappings/cutscene/ruins/sky_right.bgbyte"
+    incbin "build_cache/art/bg_mappings/cutscene/ruins/sky_right.bgbyte"
 bgmap_cutRuinsSkyLeft:
-    incbin "art/bg_mappings/cutscene/ruins/sky_left.bgbyte"
+    incbin "build_cache/art/bg_mappings/cutscene/ruins/sky_left.bgbyte"
 bgmap_cutRuinsMountainLeft:
-    incbin "art/bg_mappings/cutscene/ruins/mountain_left.bgbyte"
+    incbin "build_cache/art/bg_mappings/cutscene/ruins/mountain_left.bgbyte"
 bgmap_cutRuinsMountainRight:
-    incbin "art/bg_mappings/cutscene/ruins/mountain_right.bgbyte"
+    incbin "build_cache/art/bg_mappings/cutscene/ruins/mountain_right.bgbyte"
 bgmap_cutRuinsUnk3:
-    incbin "art/bg_mappings/cutscene/ruins/unknown3.bgword"
+    incbin "build_cache/art/bg_mappings/cutscene/ruins/unknown3.bgword"
 bgmap_cutHellGroundRight:
-    incbin "art/bg_mappings/cutscene/hell/ground_right.bgbyte"
+    incbin "build_cache/art/bg_mappings/cutscene/hell/ground_right.bgbyte"
 bgmap_cutHellGroundLeft:
-    incbin "art/bg_mappings/cutscene/hell/ground_left.bgbyte"
+    incbin "build_cache/art/bg_mappings/cutscene/hell/ground_left.bgbyte"
 bgmap_cutHellSkyRight:
-    incbin "art/bg_mappings/cutscene/hell/sky_right.bgbyte"
+    incbin "build_cache/art/bg_mappings/cutscene/hell/sky_right.bgbyte"
 bgmap_cutHellSkyLeft:
-    incbin "art/bg_mappings/cutscene/hell/sky_left.bgbyte"
+    incbin "build_cache/art/bg_mappings/cutscene/hell/sky_left.bgbyte"
 bgmap_gameoverTopLeft:
-    incbin "art/bg_mappings/gameover/top_left.bgbyte"
+    incbin "build_cache/art/bg_mappings/gameover/top_left.bgbyte"
 bgmap_gameoverTopRight:
-    incbin "art/bg_mappings/gameover/top_right.bgbyte"
+    incbin "build_cache/art/bg_mappings/gameover/top_right.bgbyte"
 bgmap_gameoverBottomLeft:
-    incbin "art/bg_mappings/gameover/bottom_left.bgbyte"
+    incbin "build_cache/art/bg_mappings/gameover/bottom_left.bgbyte"
 bgmap_gameoverBottomRight:
-    incbin "art/bg_mappings/gameover/bottom_right.bgbyte"
+    incbin "build_cache/art/bg_mappings/gameover/bottom_right.bgbyte"
 bgmap_recordLeft:
-    incbin "art/bg_mappings/record/left.bgbyte"
+    incbin "build_cache/art/bg_mappings/record/left.bgbyte"
 bgmap_recordRight:
-    incbin "art/bg_mappings/record/right.bgbyte"
+    incbin "build_cache/art/bg_mappings/record/right.bgbyte"
 bgmap_recordUnk1:
-    incbin "art/bg_mappings/record/unknown.bgbyte"
+    incbin "build_cache/art/bg_mappings/record/unknown.bgbyte"
 bgmap_endingArleTop:
-    incbin "art/bg_mappings/ending/arle_top.bgbyte"
+    incbin "build_cache/art/bg_mappings/ending/arle_top.bgbyte"
 bgmap_endingArleBottom:
-    incbin "art/bg_mappings/ending/arle_bottom.bgbyte"
+    incbin "build_cache/art/bg_mappings/ending/arle_bottom.bgbyte"
 bgmap_endingSunsetScroll:
-    incbin "art/bg_mappings/ending/sunset_scroll.bgbyte"
+    incbin "build_cache/art/bg_mappings/ending/sunset_scroll.bgbyte"
 bgmap_endingCloudScroll:
-    incbin "art/bg_mappings/ending/cloud_scroll.bgbyte"
+    incbin "build_cache/art/bg_mappings/ending/cloud_scroll.bgbyte"
 bgmap_endingSunset:
-    incbin "art/bg_mappings/ending/sunset.bgbyte"
+    incbin "build_cache/art/bg_mappings/ending/sunset.bgbyte"
 bgmap_endingGround:
-    incbin "art/bg_mappings/ending/ground.bgbyte"
+    incbin "build_cache/art/bg_mappings/ending/ground.bgbyte"
 bgmap_endingSunsetNight:
-    incbin "art/bg_mappings/ending/sunset_night.bgbyte"
+    incbin "build_cache/art/bg_mappings/ending/sunset_night.bgbyte"
 bgmap_titleBG1:
-    incbin "art/bg_mappings/title/background1.bgword"
+    incbin "build_cache/art/bg_mappings/title/background1.bgword"
 bgmap_titleBG2:
-    incbin "art/bg_mappings/title/background2.bgword"
+    incbin "build_cache/art/bg_mappings/title/background2.bgword"
 bgmap_titlePu1:
-    incbin "art/bg_mappings/title/first_pu.bgbyte"
+    incbin "build_cache/art/bg_mappings/title/first_pu.bgbyte"
 bgmap_titleYo1:
-    incbin "art/bg_mappings/title/first_yo.bgbyte"
+    incbin "build_cache/art/bg_mappings/title/first_yo.bgbyte"
 bgmap_titlePu2:
-    incbin "art/bg_mappings/title/second_pu.bgbyte"
+    incbin "build_cache/art/bg_mappings/title/second_pu.bgbyte"
 bgmap_titleYo2:
-    incbin "art/bg_mappings/title/second_yo.bgbyte"
+    incbin "build_cache/art/bg_mappings/title/second_yo.bgbyte"
 bgmap_batCabinTopLeft:
-    incbin "art/bg_mappings/boards/cabin/top_left.bgbyte"
+    incbin "build_cache/art/bg_mappings/boards/cabin/top_left.bgbyte"
 bgmap_batCabinTopRight:
-    incbin "art/bg_mappings/boards/cabin/top_right.bgbyte"
+    incbin "build_cache/art/bg_mappings/boards/cabin/top_right.bgbyte"
 bgmap_batCabinBottomLeft:
-    incbin "art/bg_mappings/boards/cabin/bottom_left.bgbyte"
+    incbin "build_cache/art/bg_mappings/boards/cabin/bottom_left.bgbyte"
 bgmap_batCabinBottomRight:
-    incbin "art/bg_mappings/boards/cabin/bottom_right.bgbyte"
+    incbin "build_cache/art/bg_mappings/boards/cabin/bottom_right.bgbyte"
 bgmap_batBakCabinTopLeft:
-    incbin "art/bg_mappings/boards/cabin/backdrop_top_left.bgbyte"
+    incbin "build_cache/art/bg_mappings/boards/cabin/backdrop_top_left.bgbyte"
 bgmap_batBakCabinTopRight:
-    incbin "art/bg_mappings/boards/cabin/backdrop_top_right.bgbyte"
+    incbin "build_cache/art/bg_mappings/boards/cabin/backdrop_top_right.bgbyte"
 bgmap_batBakCabinBottomLeft:
-    incbin "art/bg_mappings/boards/cabin/backdrop_bottom_left.bgbyte"
+    incbin "build_cache/art/bg_mappings/boards/cabin/backdrop_bottom_left.bgbyte"
 bgmap_batBakCabinBottomRight:
-    incbin "art/bg_mappings/boards/cabin/backdrop_bottom_right.bgbyte"
+    incbin "build_cache/art/bg_mappings/boards/cabin/backdrop_bottom_right.bgbyte"
 bgmap_batStoneLeft:
-    incbin "art/bg_mappings/boards/ruins/left.bgbyte"
+    incbin "build_cache/art/bg_mappings/boards/ruins/left.bgbyte"
 bgmap_batStoneRight:
-    incbin "art/bg_mappings/boards/ruins/right.bgbyte"
+    incbin "build_cache/art/bg_mappings/boards/ruins/right.bgbyte"
 bgmap_batBakStoneLeft:
-    incbin "art/bg_mappings/boards/ruins/backdrop_left.bgbyte"
+    incbin "build_cache/art/bg_mappings/boards/ruins/backdrop_left.bgbyte"
 bgmap_batBakStoneRight:
-    incbin "art/bg_mappings/boards/ruins/backdrop_right.bgbyte"
+    incbin "build_cache/art/bg_mappings/boards/ruins/backdrop_right.bgbyte"
 bgmap_batPuzzleTopLeft:
-    incbin "art/bg_mappings/boards/puzzle/top_left.bgpalm"
+    incbin "build_cache/art/bg_mappings/boards/puzzle/top_left.bgpalm"
 bgmap_batPalPuzzleTopLeft:
-    incbin "art/bg_mappings/boards/puzzle/top_left.bgpalp"
+    incbin "build_cache/art/bg_mappings/boards/puzzle/top_left.bgpalp"
 bgmap_batPuzzleTopRight:
-    incbin "art/bg_mappings/boards/puzzle/top_right.bgpalm"
+    incbin "build_cache/art/bg_mappings/boards/puzzle/top_right.bgpalm"
 bgmap_batPalPuzzleTopRight:
-    incbin "art/bg_mappings/boards/puzzle/top_right.bgpalp"
+    incbin "build_cache/art/bg_mappings/boards/puzzle/top_right.bgpalp"
 bgmap_batPuzzleBottomLeft:
-    incbin "art/bg_mappings/boards/puzzle/bottom_left.bgpalm"
+    incbin "build_cache/art/bg_mappings/boards/puzzle/bottom_left.bgpalm"
 bgmap_batPalPuzzleBottomLeft:
-    incbin "art/bg_mappings/boards/puzzle/bottom_left.bgpalp"
+    incbin "build_cache/art/bg_mappings/boards/puzzle/bottom_left.bgpalp"
 bgmap_batPuzzleBottomRight:
-    incbin "art/bg_mappings/boards/puzzle/bottom_right.bgpalm"
+    incbin "build_cache/art/bg_mappings/boards/puzzle/bottom_right.bgpalm"
 bgmap_batPalPuzzleBottomRight:
-    incbin "art/bg_mappings/boards/puzzle/bottom_right.bgpalp"
+    incbin "build_cache/art/bg_mappings/boards/puzzle/bottom_right.bgpalp"
 bgmap_batBakPuzzleTopLeft:
-    incbin "art/bg_mappings/boards/puzzle/backdrop_top_left.bgbyte"
+    incbin "build_cache/art/bg_mappings/boards/puzzle/backdrop_top_left.bgbyte"
 bgmap_batBakPuzzleTopRight:
-    incbin "art/bg_mappings/boards/puzzle/backdrop_top_right.bgbyte"
+    incbin "build_cache/art/bg_mappings/boards/puzzle/backdrop_top_right.bgbyte"
 bgmap_batBakPuzzleBottomLeft:
-    incbin "art/bg_mappings/boards/puzzle/backdrop_bottom_left.bgbyte"
+    incbin "build_cache/art/bg_mappings/boards/puzzle/backdrop_bottom_left.bgbyte"
 bgmap_batBakPuzzleBottomRight:
-    incbin "art/bg_mappings/boards/puzzle/backdrop_bottom_right.bgbyte"
+    incbin "build_cache/art/bg_mappings/boards/puzzle/backdrop_bottom_right.bgbyte"
 bgmap_segaLogo:
-    incbin "art/bg_mappings/sega/logo.bgbyte"
+    incbin "build_cache/art/bg_mappings/sega/logo.bgbyte"
 bgmap_demoPatch1:
-    incbin "art/bg_mappings/tutorial/patch1.bgbyte"
+    incbin "build_cache/art/bg_mappings/tutorial/patch1.bgbyte"
 bgmap_demoPatch2:
-    incbin "art/bg_mappings/tutorial/patch2.bgbyte"
+    incbin "build_cache/art/bg_mappings/tutorial/patch2.bgbyte"
 bgmap_menuMain:
-    incbin "art/bg_mappings/menu/main_menu.bgbyte"
+    incbin "build_cache/art/bg_mappings/menu/main_menu.bgbyte"
 bgmap_menu1PlayerHighlight:
-    incbin "art/bg_mappings/menu/1player_highlight.bgbyte"
+    incbin "build_cache/art/bg_mappings/menu/1player_highlight.bgbyte"
 bgmap_menu1Player:
-    incbin "art/bg_mappings/menu/1player.bgbyte"
+    incbin "build_cache/art/bg_mappings/menu/1player.bgbyte"
 bgmap_menu2PlayerHighlight:
-    incbin "art/bg_mappings/menu/2player_highlight.bgbyte"
+    incbin "build_cache/art/bg_mappings/menu/2player_highlight.bgbyte"
 bgmap_menu2Player:
-    incbin "art/bg_mappings/menu/2player.bgbyte"
+    incbin "build_cache/art/bg_mappings/menu/2player.bgbyte"
 bgmap_menuEndlessHighlight:
-    incbin "art/bg_mappings/menu/endless_highlight.bgbyte"
+    incbin "build_cache/art/bg_mappings/menu/endless_highlight.bgbyte"
 bgmap_menuEndless:
-    incbin "art/bg_mappings/menu/endless.bgbyte"
+    incbin "build_cache/art/bg_mappings/menu/endless.bgbyte"
 bgmap_menuOptionsionsHighlight:
-    incbin "art/bg_mappings/menu/options_highlight.bgbyte"
+    incbin "build_cache/art/bg_mappings/menu/options_highlight.bgbyte"
 bgmap_menuOptions:
-    incbin "art/bg_mappings/menu/options.bgbyte"
+    incbin "build_cache/art/bg_mappings/menu/options.bgbyte"
 bgmap_menuDifficultyLeft:
-    incbin "art/bg_mappings/menu/difficulty_left.bgbyte"
+    incbin "build_cache/art/bg_mappings/menu/difficulty_left.bgbyte"
 bgmap_menuDifficultyRight:
-    incbin "art/bg_mappings/menu/difficulty_right.bgbyte"
+    incbin "build_cache/art/bg_mappings/menu/difficulty_right.bgbyte"
 ; ---------- File End: game/bg_mappings.asm ----------
 
 ; ---------- File Start: game/options.asm ----------
@@ -23857,244 +23878,244 @@ loc_0001DE1A:
 	
 ; Beginning of data segment
 art_grassBoard:
-	incbin "art/art/boards/grass.puyo"
+	incbin "build_cache/art/art/boards/grass.puyo"
 	even
 	align $1000, $FF
 art_bgGrass:
-	incbin "art/art/cutscene/background/grass.puyo"
+	incbin "build_cache/art/art/cutscene/background/grass.puyo"
 	even
 	pad $26, $FF ; Todo: What is this aligned to?
 art_bgRuins:
-	incbin "art/art/cutscene/background/ruins.puyo"
+	incbin "build_cache/art/art/cutscene/background/ruins.puyo"
 	even
 	align $10, $FF
 art_bgSatan:
-	incbin "art/art/cutscene/background/satan.puyo"
+	incbin "build_cache/art/art/cutscene/background/satan.puyo"
 	even
 	align $10, $FF
 art_winLose:
-	incbin "art/art/twoplayer/winlose.puyo"
+	incbin "build_cache/art/art/twoplayer/winlose.puyo"
 	even
 	align $100, $FF
 art_cutsceneCharset_lessonEnd:
-	incbin "art/art/cutscene/lesson_end/charset.puyo"
+	incbin "build_cache/art/art/cutscene/lesson_end/charset.puyo"
 	even
 	align $100, $FF
 art_modeNames:
-	incbin "art/art/record/modenames.puyo"
+	incbin "build_cache/art/art/record/modenames.puyo"
 	even
 	align $80, $FF
 ; Unreferenced japanese character set.  Oddly enough, it contains some 16x16 english characters, making it the only
 ; charset in the entire game to do so.
 ;art_unrefCharset:
-	incbin "art/art/unused/unrefcharset.puyo"
+	incbin "build_cache/art/art/unused/unrefcharset.puyo"
 	even
 	align $100, $FF
 art_gameOver:
-	incbin "art/art/gameover/gameover.puyo"
+	incbin "build_cache/art/art/gameover/gameover.puyo"
 	even
 	align $100, $FF
 art_recordScreen:
-	incbin "art/art/record/recordscreen.puyo"
+	incbin "build_cache/art/art/record/recordscreen.puyo"
 	even
 	align $100, $FF
 art_arleVictory:
-	incbin "art/art/ending/arlevictory.puyo"
+	incbin "build_cache/art/art/ending/arlevictory.puyo"
 	even
 	align $100, $FF
 
 art_cutsceneArle:
-	incbin "art/art/cutscene/general/arle.puyo"
+	incbin "build_cache/art/art/cutscene/general/arle.puyo"
 	even
 art_cutsceneDraco:
-	incbin "art/art/cutscene/stage1/draco.puyo"
+	incbin "build_cache/art/art/cutscene/stage1/draco.puyo"
 	even
 art_cutsceneZombie:
-	incbin "art/art/cutscene/stage7/zombie.puyo"
+	incbin "build_cache/art/art/cutscene/stage7/zombie.puyo"
 	even
 art_cutsceneSuketoudara:
-	incbin "art/art/cutscene/stage2/suketoudara.puyo"
+	incbin "build_cache/art/art/cutscene/stage2/suketoudara.puyo"
 	even
 art_cutsceneZoh:
-	incbin "art/art/cutscene/stage9/zoh.puyo"
+	incbin "build_cache/art/art/cutscene/stage9/zoh.puyo"
 	even
 art_cutsceneSkeletonT:
-	incbin "art/art/cutscene/lesson1/skeleton-t.puyo"
+	incbin "build_cache/art/art/cutscene/lesson1/skeleton-t.puyo"
 	even
 art_cutsceneMinotauros:
-	incbin "art/art/cutscene/stage11/minotauros.puyo"
+	incbin "build_cache/art/art/cutscene/stage11/minotauros.puyo"
 	even
 art_cutsceneSasoriman:
-	incbin "art/art/cutscene/stage5/sasoriman.puyo"
+	incbin "build_cache/art/art/cutscene/stage5/sasoriman.puyo"
 	even
 art_cutsceneWitch:
-	incbin "art/art/cutscene/stage8/witch.puyo"
+	incbin "build_cache/art/art/cutscene/stage8/witch.puyo"
 	even
 art_cutsceneRulue:
-	incbin "art/art/cutscene/stage12/rulue.puyo"
+	incbin "build_cache/art/art/cutscene/stage12/rulue.puyo"
 	even
 ;art_cutsceneHarpyDuplicate:
-	incbin "art/art/cutscene/stage4/harpy.puyo"
+	incbin "build_cache/art/art/cutscene/stage4/harpy.puyo"
 	even
 art_cutsceneSchezo:
-	incbin "art/art/cutscene/stage10/schezo.puyo"
+	incbin "build_cache/art/art/cutscene/stage10/schezo.puyo"
 	even
 art_cutsceneSatan:
-	incbin "art/art/cutscene/stage13/satan.puyo"
+	incbin "build_cache/art/art/cutscene/stage13/satan.puyo"
 	even
 art_cutsceneNasu:
-	incbin "art/art/cutscene/lesson2/nasu.puyo"
+	incbin "build_cache/art/art/cutscene/lesson2/nasu.puyo"
 	even
 art_cutsceneMummy:
-	incbin "art/art/cutscene/lesson3/mummy.puyo"
+	incbin "build_cache/art/art/cutscene/lesson3/mummy.puyo"
 	even
 art_cutsceneSukiyapotes:
-	incbin "art/art/cutscene/stage3/sukiyapotes.puyo"
+	incbin "build_cache/art/art/cutscene/stage3/sukiyapotes.puyo"
 	even
 art_cutscenePanotty:
-	incbin "art/art/cutscene/stage6/panotty.puyo"
+	incbin "build_cache/art/art/cutscene/stage6/panotty.puyo"
 	even
 	align $100, $FF
 	
 ; Cutscene Charsets
 art_cutsceneCharset_stage1:
-	incbin "art/art/cutscene/stage1/charset.puyo"
+	incbin "build_cache/art/art/cutscene/stage1/charset.puyo"
 	even
 art_cutsceneCharset_stage7:
-	incbin "art/art/cutscene/stage7/charset.puyo"
+	incbin "build_cache/art/art/cutscene/stage7/charset.puyo"
 	even
 art_cutsceneCharset_stage2:
-	incbin "art/art/cutscene/stage2/charset.puyo"
+	incbin "build_cache/art/art/cutscene/stage2/charset.puyo"
 	even
 art_cutsceneCharset_stage9:
-	incbin "art/art/cutscene/stage9/charset.puyo"
+	incbin "build_cache/art/art/cutscene/stage9/charset.puyo"
 	even
 art_cutsceneCharset_lesson1:
-	incbin "art/art/cutscene/lesson1/charset.puyo"
+	incbin "build_cache/art/art/cutscene/lesson1/charset.puyo"
 	even
 art_cutsceneCharset_stage11:
-	incbin "art/art/cutscene/stage11/charset.puyo"
+	incbin "build_cache/art/art/cutscene/stage11/charset.puyo"
 	even
 art_cutsceneCharset_stage5:
-	incbin "art/art/cutscene/stage5/charset.puyo"
+	incbin "build_cache/art/art/cutscene/stage5/charset.puyo"
 	even
 art_cutsceneCharset_stage8:
-	incbin "art/art/cutscene/stage8/charset.puyo"
+	incbin "build_cache/art/art/cutscene/stage8/charset.puyo"
 	even
 art_cutsceneCharset_stage12:
-	incbin "art/art/cutscene/stage12/charset.puyo"
+	incbin "build_cache/art/art/cutscene/stage12/charset.puyo"
 	even
 art_cutsceneCharset_stage4:
-	incbin "art/art/cutscene/stage4/charset.puyo"
+	incbin "build_cache/art/art/cutscene/stage4/charset.puyo"
 	even
 art_cutsceneCharset_stage10:
-	incbin "art/art/cutscene/stage10/charset.puyo"
+	incbin "build_cache/art/art/cutscene/stage10/charset.puyo"
 	even
 art_cutsceneCharset_stage13:
-	incbin "art/art/cutscene/stage13/charset.puyo"
+	incbin "build_cache/art/art/cutscene/stage13/charset.puyo"
 	even
 art_cutsceneCharset_lesson2:
-	incbin "art/art/cutscene/lesson2/charset.puyo"
+	incbin "build_cache/art/art/cutscene/lesson2/charset.puyo"
 	even
 art_cutsceneCharset_lesson3:
-	incbin "art/art/cutscene/lesson3/charset.puyo"
+	incbin "build_cache/art/art/cutscene/lesson3/charset.puyo"
 	even
 art_cutsceneCharset_stage3:
-	incbin "art/art/cutscene/stage3/charset.puyo"
+	incbin "build_cache/art/art/cutscene/stage3/charset.puyo"
 	even
 art_cutsceneCharset_stage6:
-	incbin "art/art/cutscene/stage6/charset.puyo"
+	incbin "build_cache/art/art/cutscene/stage6/charset.puyo"
 	even
 	align $100, $FF
 
 ; Portraits
 art_portraitArle:
-	incbin "art/art/portrait/arle.puyo"
+	incbin "build_cache/art/art/portrait/arle.puyo"
 	even
 art_portraitDraco:
-	incbin "art/art/portrait/draco.puyo"
+	incbin "build_cache/art/art/portrait/draco.puyo"
 	even
 art_portraitZombie:
-	incbin "art/art/portrait/zombie.puyo"
+	incbin "build_cache/art/art/portrait/zombie.puyo"
 	even
 art_portraitSuketoudara:
-	incbin "art/art/portrait/suketoudara.puyo"
+	incbin "build_cache/art/art/portrait/suketoudara.puyo"
 	even
 art_portraitZohDaimaoh:
-	incbin "art/art/portrait/zoh.puyo"
+	incbin "build_cache/art/art/portrait/zoh.puyo"
 	even
 art_portraitSkeletonT:
-	incbin "art/art/portrait/skeleton-t.puyo"
+	incbin "build_cache/art/art/portrait/skeleton-t.puyo"
 	even
 art_portraitMinotauros:
-	incbin "art/art/portrait/minotauros.puyo"
+	incbin "build_cache/art/art/portrait/minotauros.puyo"
 	even
 art_portraitSasoriman:
-	incbin "art/art/portrait/sasoriman.puyo"
+	incbin "build_cache/art/art/portrait/sasoriman.puyo"
 	even
 art_portraitWitch:
-	incbin "art/art/portrait/witch.puyo"
+	incbin "build_cache/art/art/portrait/witch.puyo"
 	even
 art_portraitRulue:
-	incbin "art/art/portrait/rulue.puyo"
+	incbin "build_cache/art/art/portrait/rulue.puyo"
 	even
 art_portraitHarpy:
-	incbin "art/art/portrait/harpy.puyo"
+	incbin "build_cache/art/art/portrait/harpy.puyo"
 	even
 art_portraitSchezo:
-	incbin "art/art/portrait/schezo.puyo"
+	incbin "build_cache/art/art/portrait/schezo.puyo"
 	even
 art_portraitSatan:
-	incbin "art/art/portrait/satan.puyo"
+	incbin "build_cache/art/art/portrait/satan.puyo"
 	even
 art_portraitNasu:
-	incbin "art/art/portrait/nasu.puyo"
+	incbin "build_cache/art/art/portrait/nasu.puyo"
 	even
 art_portraitSukiyapotes:
-	incbin "art/art/portrait/sukiyapotes.puyo"
+	incbin "build_cache/art/art/portrait/sukiyapotes.puyo"
 	even
 art_portraitMummy:
-	incbin "art/art/portrait/mummy.puyo"
+	incbin "build_cache/art/art/portrait/mummy.puyo"
 	even
 art_portraitPanotty:
-	incbin "art/art/portrait/panotty.puyo"
+	incbin "build_cache/art/art/portrait/panotty.puyo"
 	even
 	align $100, $FF
 	
 art_battleCharset:
-	incbin "art/art/battle/charset.puyo"
+	incbin "build_cache/art/art/battle/charset.puyo"
 	even
 art_castCharset:
-	incbin "art/art/cast/charset.puyo"
+	incbin "build_cache/art/art/cast/charset.puyo"
 	even
 art_tutorial:
-	incbin "art/art/tutorial/tutorial.puyo"
+	incbin "build_cache/art/art/tutorial/tutorial.puyo"
 	even
 art_optionsCharset:
-	incbin "art/art/options/charset.puyo"
+	incbin "build_cache/art/art/options/charset.puyo"
 	even
 art_cutsceneHarpy:
-	incbin "art/art/cutscene/stage4/harpy.puyo"
+	incbin "build_cache/art/art/cutscene/stage4/harpy.puyo"
 	even
 	align $1000, $FF
 art_ingameAssets:
-	incbin "art/art/battle/puyos.puyo"
+	incbin "build_cache/art/art/battle/puyos.puyo"
 	even
 	align $80, $FF
 art_woodBoard:
-	incbin "art/art/boards/wood.puyo"
+	incbin "build_cache/art/art/boards/wood.puyo"
 	even
 	align $80, $FF
 art_puzzleBoard:
-	incbin "art/art/boards/puzzle.puyo"
+	incbin "build_cache/art/art/boards/puzzle.puyo"
 	even
 	align $80, $FF
 art_ruinsBoard:
-	incbin "art/art/boards/ruins.puyo"
+	incbin "build_cache/art/art/boards/ruins.puyo"
 	even
 	align $80, $FF
 art_menuScreen:
-	incbin "art/art/menu/menu.puyo"
+	incbin "build_cache/art/art/menu/menu.puyo"
 	even
 	align $80, $FF
 
@@ -24116,7 +24137,7 @@ sound_bank2:
 
 	pad $344, $FF	; Example of the above todo.
 art_titleScreen:
-	incbin "art/art/title/titlescreen.puyo"
+	incbin "build_cache/art/art/title/titlescreen.puyo"
 	even
 
 	align $80, $FF
